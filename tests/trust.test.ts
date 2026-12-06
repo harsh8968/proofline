@@ -1,0 +1,104 @@
+import { beforeAll, describe, expect, test } from "vitest";
+import { PGlite } from "@electric-sql/pglite";
+import { generateKeyPairSync } from "node:crypto";
+import { SCHEMA, rlsSql, TENANT_TABLES } from "@/lib/schema";
+import { seed } from "@/lib/seed";
+import { audit, verifyChain, type ChainRow } from "@/lib/audit";
+import { signCredential, verifyCredential } from "@/lib/credentials";
+import { runTests } from "@/lib/sandbox";
+
+let db: PGlite;
+
+async function asTenant<T>(tid: string, fn: (tx: { query: PGlite["query"] }) => Promise<T>): Promise<T> {
+  return db.transaction(async (tx) => {
+    await tx.query("set local role app_user");
+    await tx.query("select set_config('app.tenant_id', $1, true)", [tid]);
+    return fn(tx as unknown as { query: PGlite["query"] });
+  });
+}
+async function fails(tid: string, sql: string, params: unknown[] = []): Promise<boolean> {
+  try { await asTenant(tid, (tx) => tx.query(sql, params)); return false; } catch { return true; }
+}
+
+beforeAll(async () => {
+  db = new PGlite();
+  await db.exec(SCHEMA);
+  await db.exec(rlsSql());
+  await seed(db);
+});
+
+describe("automated cross-tenant leak tests (Postgres RLS)", () => {
+  test.each(TENANT_TABLES.map((t) => [t]))("%s: an unfiltered SELECT returns only the caller's rows", async (table) => {
+    const leaked = await asTenant("nit", async (tx) => (await tx.query<{ n: number }>(`select count(*) n from ${table} where tenant_id <> 'nit'`)).rows[0].n);
+    expect(Number(leaked)).toBe(0);
+  });
+
+  test("both tenants actually have data (so the zero above is meaningful)", async () => {
+    const n = (await db.query<{ n: number }>("select count(distinct tenant_id) n from students")).rows[0].n;
+    expect(Number(n)).toBe(2);
+  });
+
+  test("cannot write rows into another tenant", async () => {
+    expect(await fails("nit", "insert into companies (id, tenant_id, name, email) values ('x','rce','X','x@x')")).toBe(true);
+    expect(await fails("nit", "update students set cgpa = 10 where tenant_id = 'rce'")).toBe(false); // runs, but touches 0 rows
+    const cgpa = (await db.query<{ m: string }>("select max(cgpa) m from students where tenant_id='rce'")).rows[0].m;
+    expect(Number(cgpa)).toBeLessThan(10);
+  });
+
+  test("no tenant scope set = no rows", async () => {
+    const n = await db.transaction(async (tx) => { await tx.query("set local role app_user"); return (await tx.query<{ n: number }>("select count(*) n from students")).rows[0].n; });
+    expect(Number(n)).toBe(0);
+  });
+
+  test("app role cannot read tenant signing keys", async () => {
+    expect(await fails("nit", "select sign_private_key from tenants")).toBe(true);
+    expect(await fails("nit", "select sign_public_key from tenants")).toBe(false);
+  });
+});
+
+describe("tamper-evident audit trail", () => {
+  test("seeded chain verifies", async () => {
+    const rows = (await db.query<ChainRow>("select * from audit_log where tenant_id='nit' order by seq")).rows;
+    expect(verifyChain(rows).ok).toBe(true);
+  });
+
+  test("database rejects edits and deletes, even for the owner", async () => {
+    expect(await fails("nit", "update audit_log set actor='x'")).toBe(true);
+    await expect(db.query("delete from audit_log")).rejects.toThrow(/append-only/);
+  });
+
+  test("an altered row is detected by re-hashing", async () => {
+    await asTenant("nit", (tx) => audit(tx, "nit", "tester", "test.event", "x", 1, { a: 1 }));
+    const rows = (await db.query<ChainRow>("select * from audit_log where tenant_id='nit' order by seq")).rows;
+    const tampered = rows.map((r, i) => (i === 1 ? { ...r, data: { forged: true } } : r));
+    expect(verifyChain(rows).ok).toBe(true);
+    expect(verifyChain(tampered)).toMatchObject({ ok: false, brokenAt: Number(rows[1].seq) });
+  });
+});
+
+describe("verifiable credentials", () => {
+  const { publicKey, privateKey } = generateKeyPairSync("ed25519");
+  const pub = publicKey.export({ type: "spki", format: "pem" }).toString();
+  const priv = privateKey.export({ type: "pkcs8", format: "pem" }).toString();
+  const vc = signCredential({
+    "@context": [], type: ["VerifiableCredential"], issuer: { id: "urn:x", type: "Profile", name: "C" }, validFrom: "2026-01-01", validUntil: null,
+    credentialSubject: { type: "AchievementSubject", name: "Rahul", evidenceCount: 3, achievement: { type: "Achievement", name: "SQL", criteria: { narrative: "n" }, alignment: [] } },
+  }, priv, "urn:x#key-1");
+
+  test("verifies with the issuer key, fails when altered", () => {
+    expect(verifyCredential(vc, pub)).toBe(true);
+    expect(verifyCredential({ ...vc, credentialSubject: { ...vc.credentialSubject, name: "Mallory" } }, pub)).toBe(false);
+  });
+});
+
+describe("code sandbox", () => {
+  const tests = [{ input: [1, 2], expected: 3 }, { input: [5, 5], expected: 10 }];
+  test("grades correct and partial solutions", async () => {
+    expect(await runTests("function solve(a,b){return a+b}", tests)).toMatchObject({ passed: 2, total: 2 });
+    expect(await runTests("function solve(a,b){return a===1?3:0}", tests)).toMatchObject({ passed: 1 });
+  });
+  test("kills infinite loops and has no Node access", async () => {
+    expect((await runTests("function solve(){ while(true){} }", tests)).error).toMatch(/Timed out/);
+    expect(await runTests("function solve(){ return typeof process + typeof require }", [{ input: [], expected: "undefinedundefined" }])).toMatchObject({ passed: 1 });
+  });
+});

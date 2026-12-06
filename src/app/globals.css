@@ -1,26 +1,72 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  --color-ink: #14213d;
+  --color-ink-2: #46546f;
+  --color-paper: #f3f5fa;
+  --color-line: #dbe1ec;
+  --color-violet: #5b3cc4;
+  --color-violet-soft: #ece8fb;
+  --color-verified: #0f7b5f;
+  --color-linked: #2b6cb0;
+  --color-observed: #b7791f;
+  --color-claimed: #7a8699;
+  --color-expired: #c53030;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui;
+  --font-sans: var(--font-plex), ui-sans-serif, system-ui;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Faint ledger ruling: the platform is a record of evidence. */
+.ledger {
+  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, rgb(20 33 61 / 0.045) 31px 32px);
+}
+
+.btn {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-md border border-line bg-white px-3 py-1.5 text-sm font-medium text-ink transition-colors hover:border-ink-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet disabled:opacity-50;
+}
+.btn-primary {
+  @apply border-violet bg-violet text-white hover:bg-[#4a2fa6] hover:border-[#4a2fa6];
+}
+.btn-ok {
+  @apply border-verified bg-verified text-white hover:opacity-90;
+}
+.btn-danger {
+  @apply border-expired text-expired hover:bg-red-50;
+}
+.input {
+  @apply w-full rounded-md border border-line bg-white px-3 py-1.5 text-sm text-ink placeholder:text-claimed focus-visible:outline-2 focus-visible:outline-violet;
+}
+.card {
+  @apply rounded-xl border border-line bg-white;
+}
+.eyebrow {
+  @apply font-mono text-[11px] uppercase tracking-[0.14em] text-ink-2;
+}
+.tbl {
+  @apply w-full text-sm;
+}
+.tbl th {
+  @apply border-b border-line px-3 py-2 text-left font-mono text-[11px] font-normal uppercase tracking-wider text-ink-2;
+}
+.tbl td {
+  @apply border-b border-line/70 px-3 py-2 align-top;
+}
+.tbl tr:last-child td {
+  @apply border-b-0;
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
 }
