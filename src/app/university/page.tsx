@@ -17,9 +17,9 @@ export default async function University() {
   return (
     <>
       <PageHeader eyebrow="Western State Technical University · multi-college rollout" title="University overview">
-        Aggregates across affiliated colleges. Each college remains a separate, isolated tenant. This view never reads individual student records.
+        Aggregates only. Each college stays an isolated tenant and no student rows leave it.
       </PageHeader>
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+      <div className="grid gap-y-6 sm:grid-cols-2 xl:grid-cols-5">
         <Stat label="Colleges live" value={per.length} note="Pilot → university rollout" />
         <Stat label="Final-year students" value={total} />
         <Stat label="Placement rate" value={total ? Math.round((placed / total) * 100) : 0} unit="%" note={`${placed} placed`} />

@@ -53,7 +53,7 @@ export default async function Fairness() {
   return (
     <>
       <PageHeader eyebrow="Four-fifths rule · NYC LL 144 / EU AI Act direction" title="Fairness check">
-        Selection rates are compared across gender, category and branch. A group below 80% of the best group&rsquo;s rate (impact ratio under 0.8) is flagged for human review when the gap is also statistically significant (two-proportion z-test, p &lt; 0.05); otherwise it is marked &ldquo;watch&rdquo;. Flags are signals to investigate, not automatic conclusions.
+        Groups below 0.8 of the best selection rate, with a statistically significant gap, are flagged for review. Others below 0.8 are on watch.
       </PageHeader>
       {flags.length > 0 ? (
         <div className="mb-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-expired">

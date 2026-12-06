@@ -31,7 +31,7 @@ export default async function StudentDetail({ params, searchParams }: { params: 
         {minor && <span className="ml-2"><Pill tone="accent">Under 18 · parental consent {d.s.parental_consent ? "verified" : "missing"}</Pill></span>}
       </PageHeader>
       <Flash msg={msg} />
-      <div className="grid gap-5 xl:grid-cols-[1.5fr_1fr]">
+      <div className="grid gap-x-12 gap-y-10 xl:grid-cols-[1.5fr_1fr]">
         <Card eyebrow="Verified skill graph" title="Skills and evidence">
           <ul className="divide-y divide-line">
             {d.skills.map((k) => (
@@ -42,7 +42,7 @@ export default async function StudentDetail({ params, searchParams }: { params: 
             ))}
           </ul>
         </Card>
-        <div className="space-y-5">
+        <div className="space-y-10">
           <Card surface title="Record a mentor sign-off">
             <p className="mb-3 text-sm text-ink-2">Verifies the skill. Integrity comes from walkthroughs, never AI-detection scores.</p>
             <form action={attest} className="space-y-3">

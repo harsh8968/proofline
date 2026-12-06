@@ -25,7 +25,7 @@ export default async function Students({ searchParams }: { searchParams: Promise
     <>
       <PageHeader eyebrow={`Batch 2027${scope ? ` · ${scope}` : ""} · ${d.c.length} students`} title="Students"
         actions={<form action={runPredictiveAgent}><button className="btn btn-primary">Run predictive placement agent</button></form>}>
-        The predictive agent proposes students for early support. No student is labelled until you review the reasons and confirm.
+        No student is labelled until you review the reasons and confirm.
       </PageHeader>
       <Flash msg={msg} />
 

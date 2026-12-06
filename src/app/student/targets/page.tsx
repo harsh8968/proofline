@@ -26,10 +26,10 @@ export default async function Targets({ searchParams }: { searchParams: Promise<
   return (
     <>
       <PageHeader eyebrow="Targets & skill gap" title="Best-fit companies for you">
-        Fit is based on each company&rsquo;s job descriptions and only your verified skills. Evidence-linked skills earn half credit.
+        Fit counts only your verified skills against each company&rsquo;s job descriptions.
       </PageHeader>
       <Flash msg={msg} />
-      <div className="grid gap-5 xl:grid-cols-[1.5fr_1fr]">
+      <div className="grid gap-x-12 gap-y-10 xl:grid-cols-[1.5fr_1fr]">
         <Card eyebrow={`${fits.length} companies hiring from your college`} title="Company fit">
           <table className="tbl">
             <thead><tr><th>Company</th><th className="w-44">Fit</th><th>You have</th><th>Gap</th></tr></thead>
@@ -45,7 +45,7 @@ export default async function Targets({ searchParams }: { searchParams: Promise<
             </tbody>
           </table>
         </Card>
-        <div className="space-y-5">
+        <div className="space-y-10">
           <Card eyebrow="Role readiness" title="Across all roles">
             <ul className="space-y-2.5">
               {ROLES.map((r) => {

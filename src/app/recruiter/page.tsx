@@ -47,7 +47,7 @@ export default async function Search({ searchParams }: { searchParams: Promise<{
   return (
     <>
       <PageHeader eyebrow={`${u.title} · ${u.tenant_name}`} title="Find candidates by verified skill">
-        Results include only students who chose to be visible, and only skills backed by evidence. Each result shows why it matched. There is no hidden ranking score; results are listed alphabetically.
+        Only students who opted in, and only skills backed by evidence. Listed alphabetically, never by a hidden score.
       </PageHeader>
       <Card>
         <form className="space-y-3">
@@ -66,12 +66,12 @@ export default async function Search({ searchParams }: { searchParams: Promise<{
         </form>
       </Card>
 
-      <div className="mt-5 space-y-3">
+      <div className="mt-8">
         {!want.length ? <Empty>Pick one or more skills to search.</Empty> : d.hits.length === 0 ? <Empty>No visible students are verified in all of: {want.map(skillName).join(", ")}. Try fewer skills.</Empty> : (
           <>
             <p className="text-sm text-ink-2">{d.hits.length} candidate(s) verified in {want.map(skillName).join(" + ")}</p>
             {d.hits.map((h) => (
-              <Card key={h.id}>
+              <Card key={h.id} className="border-t border-line py-5">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div><p className="font-display text-lg font-bold">{h.name}</p><p className="text-xs text-ink-2">{h.branch} · CGPA {h.cgpa} · {(h.skills ?? []).length} verified skills</p></div>
                   <div className="flex flex-wrap gap-1">{(h.skills ?? []).filter((k) => !want.includes(k.skill)).map((k) => <Pill key={k.skill}>{skillName(k.skill)}</Pill>)}</div>

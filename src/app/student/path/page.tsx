@@ -22,11 +22,11 @@ export default async function Path({ searchParams }: { searchParams: Promise<{ m
   return (
     <>
       <PageHeader eyebrow={`Learning path · ${ROLE_BY_ID[d.p.role]?.name}`} title="Close the gaps with new proof">
-        Built from: <strong className="text-ink">{d.p.basis.report}</strong> Each project produces evidence that can verify the skill. Completing a course alone does not.
+        Built from: <strong className="text-ink">{d.p.basis.report}</strong> Each project produces new proof.
       </PageHeader>
       <Flash msg={msg} />
       <div className="mb-5 max-w-md"><Meter value={Math.round((done / d.p.items.length) * 100)} tone="var(--color-accent)" /></div>
-      <div className="grid gap-5 xl:grid-cols-[1.6fr_1fr]">
+      <div className="grid gap-x-12 gap-y-10 xl:grid-cols-[1.6fr_1fr]">
         <div className="space-y-3">
           {d.p.items.map((it) => (
             <div key={it.id} className={`card p-4 ${it.status !== "todo" ? "opacity-75" : ""}`}>

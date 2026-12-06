@@ -38,7 +38,7 @@ export default async function Reports() {
         </>}>
         One view of every outcome metric. CSV files open directly in Excel; &ldquo;Save as PDF&rdquo; prints this page.
       </PageHeader>
-      <div className="grid gap-3 sm:grid-cols-3 xl:grid-cols-6">
+      <div className="grid gap-y-6 sm:grid-cols-3 xl:grid-cols-6">
         <Stat label="Placement rate" value={d.m.placementRate} unit="%" />
         <Stat label="Skill coverage" value={d.m.verifiedCoverage} unit="%" />
         <Stat label="Gap closure" value={d.m.gapClosure} unit="%" />
@@ -46,7 +46,7 @@ export default async function Reports() {
         <Stat label="Time to shortlist" value={d.m.timeToShortlist} unit="d" />
         <Stat label="Students" value={d.m.students} />
       </div>
-      <div className="mt-5 grid gap-5 lg:grid-cols-3">
+      <div className="mt-10 grid gap-x-12 gap-y-10 lg:grid-cols-3">
         <Card eyebrow={`${reps.length} latest mock drives`} title="Average score per round">
           {["Aptitude", "Machine test", "Interview"].map((n, i) => (
             <div key={n} className="mb-2"><div className="flex justify-between text-sm"><span>{n}</span><span className="font-mono">{avg(i)}%</span></div><span className="block h-2 rounded-full bg-line"><span className="block h-full rounded-full bg-ink" style={{ width: `${avg(i)}%` }} /></span></div>
@@ -59,7 +59,7 @@ export default async function Reports() {
           <ul className="space-y-1 text-sm">{d.interventions.map((i) => <li key={i.title} className="flex justify-between"><span>{i.title}</span><span className="font-mono text-xs">{i.before_pct}% → {i.after_pct ?? "…"}% weak</span></li>)}</ul>
         </Card>
       </div>
-      <div className="mt-5 grid gap-5 lg:grid-cols-[1fr_1.4fr]">
+      <div className="mt-10 grid gap-x-12 gap-y-10 lg:grid-cols-[1fr_1.4fr]">
         <Card eyebrow="Branch-wise" title="Placement so far">
           <table className="tbl"><thead><tr><th>Branch</th><th>Students</th><th>Placed</th><th>Rate</th></tr></thead>
             <tbody>{d.branchPlaced.map((b) => <tr key={b.branch}><td>{b.branch}</td><td className="font-mono">{b.n}</td><td className="font-mono">{b.placed}</td><td className="font-mono">{Math.round((Number(b.placed) / Number(b.n)) * 100)}%</td></tr>)}</tbody>

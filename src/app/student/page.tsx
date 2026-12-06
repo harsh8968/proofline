@@ -6,7 +6,7 @@ import type { PathItem } from "@/lib/engine/learning";
 import type { MockReport } from "@/lib/engine/mock";
 import { getSkills, getStudent, isMinor } from "@/lib/services/profile";
 import { ROLE_BY_ID, skillName } from "@/lib/taxonomy";
-import { Card, Ladder, Meter, PageHeader, Pill, Stat, fmtDate } from "@/components/ui";
+import { Card, Ladder, PageHeader, Pill, Stat, fmtDate } from "@/components/ui";
 
 export default async function StudentHome() {
   const u = await requireRole("student");
@@ -33,7 +33,7 @@ export default async function StudentHome() {
         Target role: <strong className="text-ink">{role?.name ?? "not set"}</strong>. Only verified skills count toward readiness.
         {isMinor(d.s.dob) && <span className="ml-2"><Pill tone="accent">Under 18: no behavioural tracking</Pill></span>}
       </PageHeader>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label={`Readiness · ${role?.name ?? "—"}`} value={gap.readiness} unit="%" tone={gap.readiness >= 70 ? "good" : gap.readiness >= 45 ? "warn" : "bad"} note="Weighted by required skills" />
         <Stat label="Verified skills" value={count("verified")} note={`${count("evidence_linked")} evidence-linked · ${count("claimed")} claimed`} />
         <Stat label="Expired" value={count("expired")} tone={count("expired") ? "bad" : undefined} note="Need fresh evidence" />
@@ -46,7 +46,7 @@ export default async function StudentHome() {
         </p>
       )}
 
-      <div className="mt-6 grid gap-5 lg:grid-cols-[1.3fr_1fr]">
+      <div className="mt-10 grid gap-x-12 gap-y-10 lg:grid-cols-[1.3fr_1fr]">
         <Card eyebrow="Role gap" title={`What ${role?.name ?? "your role"} needs`} actions={<Link className="btn" href="/student/targets">Compare companies</Link>}>
           <ul className="divide-y divide-line">
             {gap.items.map((i) => (
@@ -57,7 +57,7 @@ export default async function StudentHome() {
             ))}
           </ul>
         </Card>
-        <div className="space-y-5">
+        <div className="space-y-10">
           <Card eyebrow="Learning path" title="Next up" actions={<Link className="btn" href="/student/path">Open path</Link>}>
             {nextTasks.length ? (
               <ul className="space-y-2">{nextTasks.map((t) => <li key={t.id} className="text-sm"><span className="font-medium">{t.title}</span><span className="block text-xs text-ink-2">{t.proof}</span></li>)}</ul>
@@ -69,7 +69,6 @@ export default async function StudentHome() {
           </Card>
         </div>
       </div>
-      <div className="mt-5"><Meter value={gap.readiness} /></div>
     </>
   );
 }

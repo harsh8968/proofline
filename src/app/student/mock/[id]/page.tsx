@@ -95,7 +95,7 @@ export default async function AttemptPage({ params }: { params: Promise<{ id: st
       )}
 
       {a.stage === "done" && a.report && (
-        <div className="grid gap-5 lg:grid-cols-[1fr_1.3fr]">
+        <div className="grid gap-x-12 gap-y-10 lg:grid-cols-[1fr_1.3fr]">
           <Card eyebrow="Score per round" title={`${a.report.totalPct}% overall`}>
             <ul className="space-y-3">
               {a.report.rounds.map((r) => (

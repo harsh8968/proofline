@@ -23,7 +23,7 @@ export default async function Profile({ searchParams }: { searchParams: Promise<
     <>
       <PageHeader eyebrow="Skill profile" title="Your verified skill profile"
         actions={<Link href="/student/resume" className="btn btn-primary">Generate resume</Link>}>
-        Built from your evidence, not from a PDF. Each skill shows its state, the proof behind it and when it needs re-verifying.
+        Built from your evidence, not a PDF. Proof older than a year needs refreshing.
       </PageHeader>
       <Flash msg={msg} />
       <div className="grid gap-x-12 gap-y-10 xl:grid-cols-[1.6fr_1fr]">
@@ -55,7 +55,7 @@ export default async function Profile({ searchParams }: { searchParams: Promise<
           </ul>
         </Card>
 
-        <div className="space-y-5">
+        <div className="space-y-10">
           <Card surface title="Connect your accounts" eyebrow="Read-only, revocable">
             {minorBlocked && <p className="mb-3 rounded-md bg-accent-soft px-3 py-2 text-xs text-ink">You&rsquo;re under 18. A parent or guardian must give verified consent (recorded by the T&amp;P office) before we read any account.</p>}
             <label className="field-label " htmlFor="gh">GitHub username</label>

@@ -19,13 +19,13 @@ export default async function Rules({ searchParams }: { searchParams: Promise<{ 
   return (
     <>
       <PageHeader eyebrow="Declarative eligibility engine" title="Eligibility rules">
-        Rules replace spreadsheet filters. Publishing creates a new immutable version; past decisions keep the version and inputs they were made with, so any decision can be reproduced or appealed.
+        Each publish is a new, frozen version. Past decisions keep the exact rules and inputs they used.
       </PageHeader>
       <Flash msg={msg} />
-      <div className="grid gap-5 xl:grid-cols-[1.3fr_1fr]">
-        <div className="space-y-4">
+      <div className="grid gap-x-12 gap-y-10 xl:grid-cols-[1.3fr_1fr]">
+        <div className="divide-y divide-line border-b border-line">
           {d.sets.map((s) => (
-            <Card key={s.id}>
+            <Card key={s.id} className="py-5">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <p className="eyebrow">v{s.version} · {fmtDate(s.created_at)} · by {s.created_by}</p>
@@ -38,7 +38,7 @@ export default async function Rules({ searchParams }: { searchParams: Promise<{ 
             </Card>
           ))}
         </div>
-        <div className="space-y-5">
+        <div className="space-y-10">
           {u.role === "officer" && (
             <Card eyebrow="Publish a new version" title="Edit rules">
               <form action={publishRules} className="space-y-2">

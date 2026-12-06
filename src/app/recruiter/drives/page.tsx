@@ -23,11 +23,11 @@ export default async function RecruiterDrives({ searchParams }: { searchParams: 
   return (
     <>
       <PageHeader eyebrow={u.title ?? "Recruiter"} title="Your drives">
-        Propose a shortlist from applicants&rsquo; verified profiles. The T&amp;P officer reviews it, including a fairness check, before candidates are notified.
+        Your shortlist goes to the T&amp;P officer for review before candidates hear back.
       </PageHeader>
       <Flash msg={msg} />
-      <div className="grid gap-5 xl:grid-cols-[1.6fr_1fr]">
-        <div className="space-y-5">
+      <div className="grid gap-x-12 gap-y-10 xl:grid-cols-[1.6fr_1fr]">
+        <div className="space-y-12">
           {d.drives.map((dr) => {
             const apps = d.apps.filter((a) => a.drive_id === dr.id);
             const open = apps.filter((a) => a.stage === "applied");

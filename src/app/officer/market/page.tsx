@@ -22,10 +22,10 @@ export default async function Market({ searchParams }: { searchParams: Promise<{
     <>
       <PageHeader eyebrow={`Industry skill-gap profiler · ${d.jobs.length} job postings`} title="Live demand vs what the batch can prove"
         actions={<form action={runIndustryAgent}><button className="btn btn-primary">Run industry gap agent</button></form>}>
-        The agent scans job descriptions (industry feed plus your recruiters&rsquo; JDs), finds rising skills, and compares them with the batch&rsquo;s verified skills. Gaps of 20+ points become training proposals for you to approve.
+        Demand in the last 90 days against what the batch can prove. Gaps of 20+ points become training proposals.
       </PageHeader>
       <Flash msg={msg} />
-      <div className="grid gap-5 xl:grid-cols-[1.6fr_1fr]">
+      <div className="grid gap-x-12 gap-y-10 xl:grid-cols-[1.6fr_1fr]">
         <Card eyebrow="Last 90 days vs the 270 days before" title="Skill demand">
           <table className="tbl">
             <thead><tr><th>Skill</th><th>Demand in new jobs</th><th>Trend</th><th>Batch verified</th><th>Gap</th></tr></thead>
@@ -51,7 +51,7 @@ export default async function Market({ searchParams }: { searchParams: Promise<{
           </table>
           <p className="mt-2 text-xs text-ink-2"><span className="inline-block h-2 w-3 bg-ink align-middle" /> demand · <span className="inline-block h-2 w-3 bg-verified/70 align-middle" /> share of batch verified</p>
         </Card>
-        <div className="space-y-5">
+        <div className="space-y-10">
           <Card surface title="Add a job description" eyebrow="Skills are matched to the taxonomy">
             <form action={addJD} className="space-y-3">
               <Field label="Company"><select name="company" className="input"><option value="">Market (no company)</option>{d.companies.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></Field>

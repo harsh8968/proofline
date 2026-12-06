@@ -18,11 +18,10 @@ export default async function MockHome({ searchParams }: { searchParams: Promise
   return (
     <>
       <PageHeader eyebrow="Mock drive" title="Practise the real thing, three rounds">
-        Aptitude (30 questions, a different set for every student), a machine test (2 coding problems, 10 marks each, run in a sandbox) and an interview for your chosen role.
-        Your report shows where you lost marks and builds your learning path.
+        Aptitude, a machine test and a role interview. The report shows where you lost marks.
       </PageHeader>
       <Flash msg={msg} />
-      <div className="grid gap-5 lg:grid-cols-[1fr_1.4fr]">
+      <div className="grid gap-x-12 gap-y-10 lg:grid-cols-[1fr_1.4fr]">
         <Card eyebrow="New attempt" title="Pick a target role">
           <form action={startMock} className="space-y-3">
             <fieldset className="space-y-1.5">

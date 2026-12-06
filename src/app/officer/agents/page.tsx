@@ -15,12 +15,12 @@ export default async function Agents({ searchParams }: { searchParams: Promise<{
   return (
     <>
       <PageHeader eyebrow="AI helps, human decides" title="Approvals">
-        Agents propose; you decide. Each proposal shows what the agent saw and why it suggests the action. Nothing that affects candidacy is applied without your approval.
+        Agents propose. Anything that touches a student&rsquo;s chances waits for you.
       </PageHeader>
       <Flash msg={msg} />
-      <div className="space-y-3">
+      <div className="divide-y divide-line border-b border-line">
         {pending.length ? pending.map((a) => (
-          <Card key={a.id}>
+          <Card key={a.id} className="py-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="max-w-3xl">
                 <p className="eyebrow">{a.agent} · {a.kind} · {fmtDateTime(a.created_at)}</p>

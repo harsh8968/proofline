@@ -20,10 +20,10 @@ export default async function MockSetup({ searchParams }: { searchParams: Promis
   return (
     <>
       <PageHeader eyebrow="Mock drive setup" title="Question banks and reports">
-        Manage the aptitude and machine-test banks, review AI-drafted interview questions before students see them, and read every student&rsquo;s report.
+        AI-drafted interview questions stay hidden from students until you approve them.
       </PageHeader>
       <Flash msg={msg} />
-      <div className="grid gap-5 xl:grid-cols-2">
+      <div className="grid gap-x-12 gap-y-10 xl:grid-cols-2">
         <Card eyebrow="Aptitude & machine test" title="Question bank">
           <div className="flex flex-wrap gap-1.5">
             {d.counts.map((c) => (

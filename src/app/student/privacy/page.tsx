@@ -33,7 +33,7 @@ export default async function Privacy({ searchParams }: { searchParams: Promise<
   return (
     <>
       <PageHeader eyebrow="Privacy & consent · DPDP Act 2023" title="You control your data">
-        Each data source has its own purpose and its own switch. You can see why every score was given, download everything we hold, or ask for it to be erased.
+        One switch per data source. Download everything we hold, or ask us to erase it.
       </PageHeader>
       <Flash msg={msg} />
       {minor && (
@@ -42,7 +42,7 @@ export default async function Privacy({ searchParams }: { searchParams: Promise<
           ({d.s.parental_consent ? <strong>recorded</strong> : <strong>not yet recorded</strong>}). We never use activity tracking or placement-risk prediction for under-18 students.
         </p>
       )}
-      <div className="grid gap-5 xl:grid-cols-2">
+      <div className="grid gap-x-12 gap-y-10 xl:grid-cols-2">
         <Card eyebrow="Consent notice v1.2" title="Data sharing">
           <ul className="divide-y divide-line">
             {Object.entries(PURPOSES).map(([p, info]) => {
@@ -64,7 +64,7 @@ export default async function Privacy({ searchParams }: { searchParams: Promise<
             })}
           </ul>
         </Card>
-        <div className="space-y-5">
+        <div className="space-y-10">
           <Card eyebrow="Your rights" title="Access, erase, correct">
             <div className="flex flex-wrap gap-2">
               <a className="btn" href="/api/me/export">Download all my data (JSON)</a>

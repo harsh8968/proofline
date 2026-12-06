@@ -18,10 +18,10 @@ export default async function Mail({ searchParams }: { searchParams: Promise<{ m
     <>
       <PageHeader eyebrow={`Company database · ${d.companies?.n} companies`} title="Company outreach"
         actions={u.role === "officer" ? <form action={sendBulk}><button className="btn btn-primary">Send invitation to all companies</button></form> : null}>
-        Set the invitation once and send it to every company in one click. Replies are tracked, and the scheduling agent reads each reply, picks a clash-free slot and proposes the drive for you to confirm.
+        One template, every company. The scheduling agent reads replies and proposes a clash-free slot.
       </PageHeader>
       <Flash msg={msg} />
-      <div className="grid gap-5 xl:grid-cols-[1fr_1.4fr]">
+      <div className="grid gap-x-12 gap-y-10 xl:grid-cols-[1fr_1.4fr]">
         <Card eyebrow="Template" title="Invitation mail">
           <form action={saveTemplate} className="space-y-2">
             <input name="subject" className="input" defaultValue={d.t?.subject} aria-label="Subject" />

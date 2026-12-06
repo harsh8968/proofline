@@ -32,10 +32,10 @@ export default async function Drives({ searchParams }: { searchParams: Promise<{
   return (
     <>
       <PageHeader eyebrow="One calendar, one workflow" title="Drives & calendar">
-        Company visits, tests, interviews and offers live in one place. New events are checked against every other event, since all drives draw on the same batch, so clashes can&rsquo;t be booked.
+        Every new event is checked against every other one, so no two drives can clash.
       </PageHeader>
       <Flash msg={msg} />
-      <div className="grid gap-5 xl:grid-cols-[1.1fr_1fr]">
+      <div className="grid gap-x-12 gap-y-10 xl:grid-cols-[1.1fr_1fr]">
         <Card eyebrow="Upcoming" title="Calendar">
           {[...byMonth].map(([m, evs]) => (
             <div key={m} className="mb-4">
@@ -60,7 +60,7 @@ export default async function Drives({ searchParams }: { searchParams: Promise<{
             </div>
           ))}
         </Card>
-        <div className="space-y-5">
+        <div className="space-y-10">
           {u.role === "officer" && (
             <Card surface title="Schedule a drive" eyebrow="Checked against every event before it saves">
               <form action={createDrive} className="grid grid-cols-2 gap-3">

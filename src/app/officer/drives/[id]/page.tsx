@@ -40,7 +40,7 @@ export default async function DriveDetail({ params, searchParams }: { params: Pr
       </PageHeader>
       <Flash msg={msg} />
 
-      <div className="grid gap-5 xl:grid-cols-[1.4fr_1fr]">
+      <div className="grid gap-x-12 gap-y-10 xl:grid-cols-[1.4fr_1fr]">
         <Card eyebrow={`${eligible} eligible of ${d.decisions.length}${pending ? ` · ${pending} awaiting review` : ""}`} title="Eligibility decisions"
           actions={<div className="flex gap-2">
             <form action={runEligibility}><input type="hidden" name="drive" value={driveId} /><button className="btn">Run eligibility agent</button></form>
@@ -74,7 +74,7 @@ export default async function DriveDetail({ params, searchParams }: { params: Pr
           {d.decisions.length > 25 && show !== "all" && <Link href={`?show=all`} className="mt-2 inline-block text-sm text-accent underline">Show all {d.decisions.length}</Link>}
         </Card>
 
-        <div className="space-y-5">
+        <div className="space-y-10">
           {proposed.length > 0 && (
             <Card eyebrow="Recruiter proposed" title={`Shortlist of ${proposed.length}: needs your approval`}>
               <form action={approveShortlist}>

@@ -23,10 +23,10 @@ export default async function MyDrives({ searchParams }: { searchParams: Promise
   return (
     <>
       <PageHeader eyebrow="My drives" title="Drives, eligibility and why">
-        Every check is run against a published, versioned rule set. If a rule fails, you see which one and why, and you can appeal it.
+        If a rule fails you&rsquo;ll see which one and why, and you can appeal it.
       </PageHeader>
       <Flash msg={msg} />
-      <div className="space-y-4">
+      <div className="divide-y divide-line border-b border-line">
         {d.drives.map((dr) => {
           const dec = d.decisions.find((x) => x.drive_id === dr.id);
           const live = evaluate(dr.rules, d.snap, Number(dr.ctc));
@@ -37,7 +37,7 @@ export default async function MyDrives({ searchParams }: { searchParams: Promise
           const ap = dec && d.appeals.find((a) => a.decision_id === dec.id);
           const open = ["scheduled", "open"].includes(dr.status);
           return (
-            <Card key={dr.id}>
+            <Card key={dr.id} className="py-6">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <p className="eyebrow">{dr.company} · ₹{dr.ctc} LPA · {ROLE_BY_ID[dr.role]?.name}</p>

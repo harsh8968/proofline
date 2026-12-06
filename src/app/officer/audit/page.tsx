@@ -20,7 +20,7 @@ export default async function Audit({ searchParams }: { searchParams: Promise<{ 
     <>
       <PageHeader eyebrow="Trust layer" title="Audit & access"
         actions={<form action={runIsolationTest}><button className="btn btn-primary">Run cross-tenant leak test</button></form>}>
-        An append-only, hash-chained log of profile changes, verifications, eligibility decisions, agent actions and data access. The database rejects any edit, and the chain check detects tampering.
+        Append-only and hash-chained. The database rejects edits; the chain check catches tampering.
       </PageHeader>
       <Flash msg={msg} />
       <div className="mb-5 grid gap-3 md:grid-cols-3">
@@ -32,7 +32,7 @@ export default async function Audit({ searchParams }: { searchParams: Promise<{ 
         <div className="card px-4 py-3"><p className="eyebrow">Isolation</p><p className="font-display text-2xl font-bold">Postgres RLS</p><p className="text-xs text-ink-2">FORCE row-level security on {`24`} tables; app runs as a non-owner role</p></div>
         <div className="card px-4 py-3"><p className="eyebrow">Latest hash</p><p className="break-all font-mono text-xs">{d.chain.at(-1)?.hash}</p></div>
       </div>
-      <div className="grid gap-5 xl:grid-cols-[1.6fr_1fr]">
+      <div className="grid gap-x-12 gap-y-10 xl:grid-cols-[1.6fr_1fr]">
         <Card eyebrow={`Most recent ${recent.length} of ${d.chain.length}`} title="Audit trail">
           <div className="overflow-x-auto">
             <table className="tbl">
@@ -52,7 +52,7 @@ export default async function Audit({ searchParams }: { searchParams: Promise<{ 
             </table>
           </div>
         </Card>
-        <div className="space-y-5">
+        <div className="space-y-10">
           <Card eyebrow="Officer-approved access only" title="Recruiter access">
             <ul className="divide-y divide-line">
               {d.access.map((a) => (
