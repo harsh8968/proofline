@@ -21,7 +21,7 @@ export default function VerifyPage() {
   }
 
   return (
-    <main className="ledger min-h-screen px-6 py-12">
+    <main className="min-h-screen bg-wash px-6 py-12">
       <div className="mx-auto max-w-2xl">
         <p className="eyebrow">Proofline · public verifier</p>
         <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tight">Check a skill credential</h1>

@@ -27,7 +27,7 @@ export default async function MockSetup({ searchParams }: { searchParams: Promis
         <Card eyebrow="Aptitude & machine test" title="Question bank">
           <div className="flex flex-wrap gap-1.5">
             {d.counts.map((c) => (
-              <Link key={c.kind + c.topic} href={c.kind === "aptitude" ? `?topic=${encodeURIComponent(c.topic)}` : "#"} className={`rounded-md border px-2 py-1 text-xs ${topic === c.topic ? "border-violet bg-violet-soft" : "border-line"}`}>
+              <Link key={c.kind + c.topic} href={c.kind === "aptitude" ? `?topic=${encodeURIComponent(c.topic)}` : "#"} className={`rounded-md border px-2 py-1 text-xs ${topic === c.topic ? "border-accent bg-accent-soft" : "border-line"}`}>
                 {c.kind === "coding" ? "Coding: " : ""}{c.topic} <span className="font-mono text-ink-2">{c.active}/{c.n}</span>
               </Link>
             ))}
@@ -43,7 +43,7 @@ export default async function MockSetup({ searchParams }: { searchParams: Promis
             </ul>
           )}
           <details className="mt-3">
-            <summary className="cursor-pointer text-sm text-violet">Add an aptitude question</summary>
+            <summary className="cursor-pointer text-sm text-accent">Add an aptitude question</summary>
             <form action={addQuestion} className="mt-2 grid grid-cols-2 gap-2">
               <select name="topic" className="input col-span-2" aria-label="Topic">{APT_TOPICS.map((t) => <option key={t}>{t}</option>)}</select>
               <textarea name="prompt" className="input col-span-2" rows={2} placeholder="Question" required />
@@ -60,7 +60,7 @@ export default async function MockSetup({ searchParams }: { searchParams: Promis
           <ul className="max-h-96 divide-y divide-line overflow-y-auto">
             {d.iq.map((q) => (
               <li key={q.id} className="py-2 text-sm">
-                <p className="font-mono text-[11px] text-ink-2">{ROLE_BY_ID[q.role]?.name} · {skillName(q.topic)} · {q.source}</p>
+                <p className="font-mono text-xs text-ink-2">{ROLE_BY_ID[q.role]?.name} · {skillName(q.topic)} · {q.source}</p>
                 <p>{q.prompt}</p>
                 <p className="text-xs text-ink-2">Rubric concepts: {q.rubric.map((g) => g[0]).join(", ")}</p>
                 <form action={reviewInterviewQ} className="mt-1 flex gap-1.5">

@@ -29,9 +29,9 @@ export default async function Rules({ searchParams }: { searchParams: Promise<{ 
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <p className="eyebrow">v{s.version} · {fmtDate(s.created_at)} · by {s.created_by}</p>
-                  <h2 className="font-display text-lg font-bold">{s.name} <span className="font-mono text-sm text-violet">v{s.version}</span></h2>
+                  <h2 className="font-display text-lg font-bold">{s.name} <span className="font-mono text-sm text-accent">v{s.version}</span></h2>
                 </div>
-                <Pill tone={Number(s.used) ? "neutral" : "violet"}>{Number(s.used) ? `${s.used} decisions · frozen` : "not used yet"}</Pill>
+                <Pill tone={Number(s.used) ? "neutral" : "accent"}>{Number(s.used) ? `${s.used} decisions · frozen` : "not used yet"}</Pill>
               </div>
               <ul className="mt-2 list-disc pl-5 text-sm">{s.rules.map((r, i) => <li key={i}>{describeRule(r)}</li>)}</ul>
               {s.note && <p className="mt-2 text-xs text-ink-2">Change note: {s.note}</p>}
@@ -45,7 +45,7 @@ export default async function Rules({ searchParams }: { searchParams: Promise<{ 
                 <input name="name" className="input" defaultValue={latest?.name} placeholder="Rule set name" aria-label="Rule set name" required />
                 <textarea name="rules" rows={11} className="input font-mono text-xs" defaultValue={JSON.stringify(latest?.rules ?? [], null, 1)} aria-label="Rules JSON" />
                 <input name="note" className="input" placeholder="Why the change? e.g. committee minutes ref" aria-label="Change note" required />
-                <p className="text-[11px] text-ink-2">Kinds: min_cgpa, max_backlogs, branches, batch, verified_skills (value: skill ids, optional min), offer_policy (maxOffers, dreamMultiplier).</p>
+                <p className="text-xs text-ink-2">Kinds: min_cgpa, max_backlogs, branches, batch, verified_skills (value: skill ids, optional min), offer_policy (maxOffers, dreamMultiplier).</p>
                 <button className="btn btn-primary w-full">Publish new version</button>
               </form>
             </Card>

@@ -6,27 +6,32 @@ const STATE_COLOR: Record<SkillState | "missing", string> = {
 };
 const LEVEL: Record<SkillState | "missing", number> = { missing: 0, claimed: 1, observed: 2, evidence_linked: 3, verified: 4, expired: 0 };
 
+/** Page title. `eyebrow` is wayfinding context (college · batch · section), not a decorative kicker. */
 export function PageHeader({ eyebrow, title, children, actions }: { eyebrow: string; title: string; children?: React.ReactNode; actions?: React.ReactNode }) {
   return (
-    <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
+    <header className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-line pb-5">
       <div className="max-w-3xl">
-        <p className="eyebrow">{eyebrow}</p>
-        <h1 className="mt-1 font-display text-3xl font-bold tracking-tight text-ink md:text-[2.15rem]">{title}</h1>
-        {children && <div className="mt-2 text-[15px] leading-relaxed text-ink-2">{children}</div>}
+        <p className="text-[13px] text-ink-2">{eyebrow}</p>
+        <h1 className="mt-1 font-display text-[1.75rem] font-bold leading-tight tracking-[-0.01em] text-ink md:text-[2rem]">{title}</h1>
+        {children && <div className="mt-1.5 max-w-2xl text-[15px] leading-relaxed text-ink-2">{children}</div>}
       </div>
       {actions && <div className="no-print flex flex-wrap gap-2">{actions}</div>}
     </header>
   );
 }
 
-export function Card({ title, eyebrow, children, className = "", actions }: { title?: string; eyebrow?: string; children: React.ReactNode; className?: string; actions?: React.ReactNode }) {
+/**
+ * A titled section of the page. Unboxed by default: layout and whitespace separate sections.
+ * `surface` gives it a tinted panel, reserved for forms, where the box is the interaction.
+ */
+export function Card({ title, eyebrow, children, className = "", actions, surface = false }: { title?: string; eyebrow?: string; children: React.ReactNode; className?: string; actions?: React.ReactNode; surface?: boolean }) {
   return (
-    <section className={`card p-5 ${className}`}>
+    <section className={`${surface ? "rounded-lg bg-wash p-5" : ""} ${className}`}>
       {(title || eyebrow) && (
-        <div className="mb-3 flex items-start justify-between gap-3">
-          <div>
-            {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-            {title && <h2 className="font-display text-lg font-bold">{title}</h2>}
+        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+          <div className="flex flex-wrap items-baseline gap-x-3">
+            {title && <h2 className="font-display text-lg font-bold leading-snug">{title}</h2>}
+            {eyebrow && <p className="text-[13px] text-ink-2">{eyebrow}</p>}
           </div>
           {actions}
         </div>
@@ -36,25 +41,25 @@ export function Card({ title, eyebrow, children, className = "", actions }: { ti
   );
 }
 
+/** One figure in a metric strip. Grid parents get a divided row, not a mosaic of boxes. */
 export function Stat({ label, value, unit, note, tone }: { label: string; value: React.ReactNode; unit?: string; note?: string; tone?: "good" | "warn" | "bad" }) {
   const c = tone === "good" ? "text-verified" : tone === "warn" ? "text-observed" : tone === "bad" ? "text-expired" : "text-ink";
   return (
-    <div className="card px-4 py-3">
-      <p className="eyebrow">{label}</p>
-      <p className={`mt-1 font-display text-3xl font-bold tabular-nums ${c}`}>
+    <div className="border-l border-line pl-4">
+      <p className="text-[13px] font-medium text-ink-2">{label}</p>
+      <p className={`mt-0.5 font-display text-[2rem] font-bold leading-none tracking-tight ${c}`}>
         {value}
-        {unit && <span className="ml-0.5 text-base font-medium text-ink-2">{unit}</span>}
+        {unit && <span className="ml-0.5 text-base font-semibold text-ink-2">{unit}</span>}
       </p>
-      {note && <p className="mt-0.5 text-xs text-ink-2">{note}</p>}
+      {note && <p className="mt-1 text-xs text-ink-2">{note}</p>}
     </div>
   );
 }
 
 export function StateChip({ state }: { state: SkillState }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 font-mono text-[11px] font-medium uppercase tracking-wide"
-      style={{ color: STATE_COLOR[state], borderColor: STATE_COLOR[state] }}>
-      <span className="h-1.5 w-1.5 rounded-full" style={{ background: STATE_COLOR[state] }} />
+    <span className="inline-flex items-center gap-1.5 text-xs font-semibold" style={{ color: STATE_COLOR[state] }}>
+      <span className="h-2 w-2 rounded-full" style={{ background: STATE_COLOR[state] }} />
       {STATE_LABEL[state]}
     </span>
   );
@@ -66,14 +71,14 @@ export function Ladder({ state, compact = false }: { state: SkillState | "missin
   const label = state === "missing" ? "No record" : STATE_LABEL[state];
   return (
     <span className="inline-flex items-center gap-2" title={label} aria-label={`Skill state: ${label}`}>
-      <span className={`relative flex ${compact ? "gap-[2px]" : "gap-[3px]"}`}>
+      <span className={`relative flex items-end ${compact ? "gap-[2px]" : "gap-[3px]"}`}>
         {[1, 2, 3, 4].map((i) => (
-          <span key={i} className={`${compact ? "h-2.5 w-2" : "h-3.5 w-3"} rounded-[2px]`}
-            style={{ background: i <= lvl ? STATE_COLOR[state] : "var(--color-line)", opacity: i <= lvl ? 0.35 + i * 0.1625 : 1 }} />
+          <span key={i} className={`${compact ? "w-[7px]" : "w-[9px]"} rounded-[2px]`}
+            style={{ height: `${(compact ? 4 : 6) + i * (compact ? 2 : 3)}px`, background: i <= lvl ? STATE_COLOR[state] : "var(--color-line)" }} />
         ))}
-        {state === "expired" && <span className="absolute inset-x-[-2px] top-1/2 h-[2px] -rotate-6 bg-expired" />}
+        {state === "expired" && <span className="absolute inset-x-[-3px] top-1/2 h-[2px] -rotate-12 rounded bg-expired" />}
       </span>
-      {!compact && <span className="font-mono text-[11px] uppercase tracking-wide" style={{ color: STATE_COLOR[state] }}>{label}</span>}
+      {!compact && <span className="w-[7.5rem] text-xs font-semibold" style={{ color: state === "missing" ? "var(--color-claimed)" : STATE_COLOR[state] }}>{label}</span>}
     </span>
   );
 }
@@ -85,37 +90,51 @@ export function Meter({ value, tone }: { value: number; tone?: string }) {
       <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-line">
         <span className="block h-full rounded-full" style={{ width: `${Math.max(0, Math.min(100, value))}%`, background: c }} />
       </span>
-      <span className="w-9 text-right font-mono text-xs tabular-nums">{value}%</span>
+      <span className="w-10 text-right text-xs font-medium tabular-nums">{value}%</span>
     </span>
   );
 }
 
-export function Pill({ children, tone = "neutral" }: { children: React.ReactNode; tone?: "neutral" | "good" | "warn" | "bad" | "violet" }) {
+export function Pill({ children, tone = "neutral" }: { children: React.ReactNode; tone?: "neutral" | "good" | "warn" | "bad" | "accent" }) {
   const cls = {
-    neutral: "bg-paper text-ink-2 border-line", good: "bg-emerald-50 text-verified border-emerald-200",
-    warn: "bg-amber-50 text-observed border-amber-200", bad: "bg-red-50 text-expired border-red-200", violet: "bg-violet-soft text-violet border-violet/30",
+    neutral: "bg-wash text-ink-2", good: "bg-[#e3f2ea] text-verified",
+    warn: "bg-[#fbefdc] text-observed", bad: "bg-[#fbe6e4] text-expired", accent: "bg-ink text-white",
   }[tone];
-  return <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium ${cls}`}>{children}</span>;
+  return <span className={`inline-flex items-center whitespace-nowrap rounded px-1.5 py-0.5 text-xs font-semibold ${cls}`}>{children}</span>;
 }
 
 export function Why({ items, title = "Why" }: { items: string[]; title?: string }) {
   return (
     <details className="group mt-1 text-sm">
-      <summary className="cursor-pointer select-none text-xs font-medium text-violet hover:underline">{title}</summary>
+      <summary className="cursor-pointer select-none text-xs font-semibold text-ink-2 underline decoration-line underline-offset-4 hover:text-ink hover:decoration-ink">{title}</summary>
       <ul className="mt-1.5 list-disc space-y-0.5 pl-5 text-ink-2">{items.map((r, i) => <li key={i}>{r}</li>)}</ul>
     </details>
   );
 }
 
 export function Empty({ children }: { children: React.ReactNode }) {
-  return <p className="rounded-lg border border-dashed border-line px-4 py-6 text-center text-sm text-ink-2">{children}</p>;
+  return <p className="rounded-lg bg-wash px-4 py-6 text-center text-sm text-ink-2">{children}</p>;
+}
+
+/** Visible label above a control. Placeholders are examples, never the only label. */
+export function Field({ label, children, className = "" }: { label: string; children: React.ReactNode; className?: string }) {
+  return (
+    <label className={`block ${className}`}>
+      <span className="field-label">{label}</span>
+      {children}
+    </label>
+  );
 }
 
 export function Flash({ msg }: { msg?: string | string[] }) {
   const m = Array.isArray(msg) ? msg[0] : msg;
   if (!m) return null;
   const bad = m.startsWith("!");
-  return <p role="status" className={`mb-4 rounded-lg border px-4 py-2 text-sm ${bad ? "border-red-200 bg-red-50 text-expired" : "border-emerald-200 bg-emerald-50 text-verified"}`}>{bad ? m.slice(1) : m}</p>;
+  return (
+    <p role="status" className={`mb-6 flex items-start gap-2 rounded-md px-4 py-2.5 text-sm font-medium ${bad ? "bg-[#fbe6e4] text-expired" : "bg-[#e3f2ea] text-verified"}`}>
+      <span aria-hidden>{bad ? "✕" : "✓"}</span>{bad ? m.slice(1) : m}
+    </p>
+  );
 }
 
 export const fmtDate = (d: string | Date | null | undefined): string =>

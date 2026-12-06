@@ -37,7 +37,7 @@ export default async function Privacy({ searchParams }: { searchParams: Promise<
       </PageHeader>
       <Flash msg={msg} />
       {minor && (
-        <p className="mb-4 rounded-lg border border-violet/30 bg-violet-soft px-4 py-3 text-sm">
+        <p className="mb-4 rounded-lg border border-accent/30 bg-accent-soft px-4 py-3 text-sm">
           You&rsquo;re under 18. External accounts stay off until a parent or guardian gives verified consent
           ({d.s.parental_consent ? <strong>recorded</strong> : <strong>not yet recorded</strong>}). We never use activity tracking or placement-risk prediction for under-18 students.
         </p>
@@ -53,7 +53,7 @@ export default async function Privacy({ searchParams }: { searchParams: Promise<
                   <div>
                     <p className="font-medium">{info.title}</p>
                     <p className="text-sm text-ink-2">{info.what}</p>
-                    {c && <p className="mt-0.5 font-mono text-[11px] text-ink-2">{on ? "Granted" : "Off"} · {fmtDate(c.changed_at)}</p>}
+                    {c && <p className="mt-0.5 font-mono text-xs text-ink-2">{on ? "Granted" : "Off"} · {fmtDate(c.changed_at)}</p>}
                   </div>
                   <form action={setConsent}>
                     <input type="hidden" name="purpose" value={p} /><input type="hidden" name="granted" value={String(!on)} />

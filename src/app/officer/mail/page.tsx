@@ -26,7 +26,7 @@ export default async function Mail({ searchParams }: { searchParams: Promise<{ m
           <form action={saveTemplate} className="space-y-2">
             <input name="subject" className="input" defaultValue={d.t?.subject} aria-label="Subject" />
             <textarea name="body" rows={12} className="input text-sm" defaultValue={d.t?.body} aria-label="Body" />
-            <p className="text-[11px] text-ink-2">{"{{company}}"} is replaced with each company&rsquo;s name.</p>
+            <p className="text-xs text-ink-2">{"{{company}}"} is replaced with each company&rsquo;s name.</p>
             {u.role === "officer" && <button className="btn w-full">Save template</button>}
           </form>
         </Card>
@@ -35,17 +35,17 @@ export default async function Mail({ searchParams }: { searchParams: Promise<{ m
             {d.out.map((m) => (
               <li key={m.id} className="py-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-medium">{m.company} <span className="font-mono text-[11px] font-normal text-ink-2">{m.email}</span></span>
-                  <Pill tone={m.status === "replied" ? "good" : m.status === "allocated" ? "violet" : "neutral"}>{m.status}</Pill>
+                  <span className="font-medium">{m.company} <span className="font-mono text-xs font-normal text-ink-2">{m.email}</span></span>
+                  <Pill tone={m.status === "replied" ? "good" : m.status === "allocated" ? "accent" : "neutral"}>{m.status}</Pill>
                 </div>
-                <p className="font-mono text-[11px] text-ink-2">Sent {fmtDateTime(m.sent_at)}{m.replied_at ? ` · replied ${fmtDateTime(m.replied_at)}` : ""}</p>
-                {m.reply && <blockquote className="mt-1 border-l-2 border-violet/40 pl-3 text-sm text-ink-2">{m.reply}</blockquote>}
+                <p className="font-mono text-xs text-ink-2">Sent {fmtDateTime(m.sent_at)}{m.replied_at ? ` · replied ${fmtDateTime(m.replied_at)}` : ""}</p>
+                {m.reply && <blockquote className="mt-1 border-l-2 border-accent/40 pl-3 text-sm text-ink-2">{m.reply}</blockquote>}
                 {m.status === "replied" && (
                   <form action={runAllocationAgent} className="mt-2"><input type="hidden" name="mail" value={m.id} /><button className="btn text-xs">Run scheduling agent on this reply</button></form>
                 )}
                 {m.status === "sent" && u.role === "officer" && (
                   <details className="mt-1 text-xs">
-                    <summary className="cursor-pointer text-violet">Record a reply</summary>
+                    <summary className="cursor-pointer text-accent">Record a reply</summary>
                     <form action={recordReply} className="mt-1 flex gap-2">
                       <input type="hidden" name="mail" value={m.id} />
                       <input name="reply" className="input" placeholder="Paste the reply, e.g. We can visit on 28 Jan for backend roles" aria-label="Reply text" />

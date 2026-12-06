@@ -45,7 +45,7 @@ export default async function Audit({ searchParams }: { searchParams: Promise<{ 
                     <td className="font-mono text-xs">{r.actor}</td>
                     <td className="text-xs">{r.action}</td>
                     <td className="font-mono text-xs">{r.entity}{r.entity_id ? `:${r.entity_id}` : ""}</td>
-                    <td className="font-mono text-[10px] text-ink-2" title={`prev ${r.prev_hash}`}>{r.hash.slice(0, 10)}…</td>
+                    <td className="font-mono text-xs text-ink-2" title={`prev ${r.prev_hash}`}>{r.hash.slice(0, 10)}…</td>
                   </tr>
                 ))}
               </tbody>

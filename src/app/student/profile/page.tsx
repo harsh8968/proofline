@@ -42,7 +42,7 @@ export default async function Profile({ searchParams }: { searchParams: Promise<
                 {k.evidence_ids.length > 0 && (
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {k.evidence_ids.map((id) => evById.get(id)).filter(Boolean).map((e) => (
-                      <span key={e!.id} className="rounded border border-line bg-paper px-1.5 py-0.5 font-mono text-[11px]" title={e!.source}>
+                      <span key={e!.id} className="rounded border border-line bg-paper px-1.5 py-0.5 font-mono text-xs" title={e!.source}>
                         {TYPE_LABEL[e!.type]}: {e!.url ? <a className="underline" href={e!.url} target="_blank" rel="noreferrer">{e!.title}</a> : e!.title}
                       </span>
                     ))}
@@ -56,7 +56,7 @@ export default async function Profile({ searchParams }: { searchParams: Promise<
 
         <div className="space-y-5">
           <Card eyebrow="Read-only, revocable" title="Connect your accounts">
-            {minorBlocked && <p className="mb-3 rounded-md bg-violet-soft px-3 py-2 text-xs text-ink">You&rsquo;re under 18. A parent or guardian must give verified consent (recorded by the T&amp;P office) before we read any account.</p>}
+            {minorBlocked && <p className="mb-3 rounded-md bg-accent-soft px-3 py-2 text-xs text-ink">You&rsquo;re under 18. A parent or guardian must give verified consent (recorded by the T&amp;P office) before we read any account.</p>}
             <form action={linkGithub} className="flex gap-2">
               <label className="sr-only" htmlFor="gh">GitHub username</label>
               <input id="gh" name="username" className="input" placeholder="GitHub username" defaultValue={d.s.github ?? ""} required />
@@ -68,7 +68,7 @@ export default async function Profile({ searchParams }: { searchParams: Promise<
               <button className="btn shrink-0" disabled={!d.lc || minorBlocked}>Sync LeetCode</button>
             </form>
             <p className="mt-2 text-xs text-ink-2">
-              We read public repos, languages and your commit history only, with no write access. {!d.gh || !d.lc ? <Link className="text-violet underline" href="/student/privacy">Turn sources on in Privacy &amp; consent.</Link> : "Withdraw anytime in Privacy & consent; the data is deleted."}
+              We read public repos, languages and your commit history only, with no write access. {!d.gh || !d.lc ? <Link className="text-accent underline" href="/student/privacy">Turn sources on in Privacy &amp; consent.</Link> : "Withdraw anytime in Privacy & consent; the data is deleted."}
             </p>
             <div className="mt-3 flex flex-wrap gap-1.5">
               <Pill tone={d.gh ? "good" : "neutral"}>GitHub {d.gh ? "allowed" : "off"}</Pill>

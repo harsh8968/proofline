@@ -28,7 +28,7 @@ export default async function StudentDetail({ params, searchParams }: { params: 
     <>
       <PageHeader eyebrow={`${d.s.roll} · ${d.s.branch} · Batch ${d.s.batch} · Mentor ${d.s.mentor}`} title={d.s.name}>
         Target: {ROLE_BY_ID[d.s.target_role]?.name} · readiness {roleGap(d.s.target_role, states).readiness}% · CGPA {d.s.cgpa} · {d.s.backlogs} backlog(s)
-        {minor && <span className="ml-2"><Pill tone="violet">Under 18 · parental consent {d.s.parental_consent ? "verified" : "missing"}</Pill></span>}
+        {minor && <span className="ml-2"><Pill tone="accent">Under 18 · parental consent {d.s.parental_consent ? "verified" : "missing"}</Pill></span>}
       </PageHeader>
       <Flash msg={msg} />
       <div className="grid gap-5 xl:grid-cols-[1.5fr_1fr]">

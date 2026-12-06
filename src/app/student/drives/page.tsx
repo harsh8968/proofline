@@ -46,8 +46,8 @@ export default async function MyDrives({ searchParams }: { searchParams: Promise
                 </div>
                 <div className="flex flex-col items-end gap-1.5">
                   <Pill tone={eligible ? "good" : "bad"}>{eligible ? "Eligible" : "Not eligible"}</Pill>
-                  <span className="text-[11px] text-ink-2">{official ? `Officer-approved decision (${dec!.status})` : "Preview: officer hasn't published the list"}</span>
-                  {app ? <Pill tone="violet">{STAGE_LABEL[app.stage] ?? app.stage}</Pill> : open && eligible && (
+                  <span className="text-xs text-ink-2">{official ? `Officer-approved decision (${dec!.status})` : "Preview: officer hasn't published the list"}</span>
+                  {app ? <Pill tone="accent">{STAGE_LABEL[app.stage] ?? app.stage}</Pill> : open && eligible && (
                     <form action={applyDrive}><input type="hidden" name="drive" value={dr.id} /><button className="btn btn-primary">Apply</button></form>
                   )}
                 </div>

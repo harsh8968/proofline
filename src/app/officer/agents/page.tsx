@@ -50,7 +50,7 @@ export default async function Agents({ searchParams }: { searchParams: Promise<{
                 <td className="whitespace-nowrap font-mono text-xs">{fmtDateTime(a.created_at)}</td>
                 <td className="font-mono text-xs">{a.agent}</td>
                 <td>{a.summary}</td>
-                <td><Pill tone={a.status === "approved" ? "good" : a.status === "rejected" ? "bad" : "neutral"}>{a.status.replace("_", " ")}</Pill>{a.reviewed_by && <span className="block text-[11px] text-ink-2">by {a.reviewed_by}{a.review_note ? `: ${a.review_note}` : ""}</span>}</td>
+                <td><Pill tone={a.status === "approved" ? "good" : a.status === "rejected" ? "bad" : "neutral"}>{a.status.replace("_", " ")}</Pill>{a.reviewed_by && <span className="block text-xs text-ink-2">by {a.reviewed_by}{a.review_note ? `: ${a.review_note}` : ""}</span>}</td>
               </tr>
             ))}
           </tbody>

@@ -1,70 +1,107 @@
 @import "tailwindcss";
 
+/*
+  Proofline tokens. Use scene: a placement officer at a desk in daylight, students on laptops and phones.
+  Light canvas, one ink for actions, colour reserved for meaning: the five skill states and the gap heatmap.
+*/
 @theme {
-  --color-ink: #14213d;
-  --color-ink-2: #46546f;
-  --color-paper: #f3f5fa;
-  --color-line: #dbe1ec;
-  --color-violet: #5b3cc4;
-  --color-violet-soft: #ece8fb;
-  --color-verified: #0f7b5f;
-  --color-linked: #2b6cb0;
-  --color-observed: #b7791f;
-  --color-claimed: #7a8699;
-  --color-expired: #c53030;
-  --font-display: var(--font-bricolage), ui-sans-serif, system-ui;
-  --font-sans: var(--font-plex), ui-sans-serif, system-ui;
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --color-ink: #15211c;
+  --color-ink-2: #4c5b54;
+  --color-paper: #ffffff;
+  --color-wash: #f2f4f1;
+  --color-line: #dce2dc;
+  --color-accent: #15211c;
+  --color-accent-soft: #e8ede8;
+  --color-brand: #0b7a4b;
+  --color-verified: #0b7a4b;
+  --color-linked: #2457a6;
+  --color-observed: #a86400;
+  --color-claimed: #7c8781;
+  --color-expired: #b42318;
+  --font-display: var(--font-schibsted), ui-sans-serif, sans-serif;
+  --font-sans: var(--font-instrument), ui-sans-serif, sans-serif;
+  /* Numbers use the body face with tabular figures; real monospace is reserved for hashes and codes. */
+  --font-mono: var(--font-instrument), ui-sans-serif, sans-serif;
+  --font-code: var(--font-jetbrains), ui-monospace, monospace;
 }
 
+html {
+  color-scheme: light;
+  accent-color: var(--color-ink);
+  scrollbar-color: #b9c3bc transparent;
+}
 body {
   background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  caret-color: var(--color-ink);
 }
-
-/* Faint ledger ruling: the platform is a record of evidence. */
-.ledger {
-  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, rgb(20 33 61 / 0.045) 31px 32px);
+::selection {
+  background: #cfe6d9;
+  color: var(--color-ink);
+}
+h1, h2, h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+.code {
+  font-family: var(--font-code);
+  font-size: 12px;
+}
+a {
+  text-underline-offset: 3px;
 }
 
 .btn {
-  @apply inline-flex items-center justify-center gap-1.5 rounded-md border border-line bg-white px-3 py-1.5 text-sm font-medium text-ink transition-colors hover:border-ink-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet disabled:opacity-50;
+  @apply inline-flex min-h-9 items-center justify-center gap-1.5 rounded-md border border-line bg-white px-3.5 py-1.5 text-sm font-medium text-ink transition-[background-color,border-color,color] duration-150 hover:border-ink/40 hover:bg-wash active:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:opacity-45;
 }
 .btn-primary {
-  @apply border-violet bg-violet text-white hover:bg-[#4a2fa6] hover:border-[#4a2fa6];
+  @apply border-ink bg-ink text-white hover:border-[#2c3d35] hover:bg-[#2c3d35] active:bg-black;
 }
 .btn-ok {
-  @apply border-verified bg-verified text-white hover:opacity-90;
+  @apply border-verified bg-verified text-white hover:border-[#086a40] hover:bg-[#086a40] active:bg-[#065634];
 }
 .btn-danger {
-  @apply border-expired text-expired hover:bg-red-50;
+  @apply border-expired/40 text-expired hover:border-expired hover:bg-red-50;
 }
 .input {
-  @apply w-full rounded-md border border-line bg-white px-3 py-1.5 text-sm text-ink placeholder:text-claimed focus-visible:outline-2 focus-visible:outline-violet;
+  @apply min-h-9 w-full rounded-md border border-line bg-white px-3 py-1.5 text-sm text-ink placeholder:text-claimed transition-[border-color] duration-150 hover:border-ink/30 focus-visible:border-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ink/20;
+}
+.field-label {
+  @apply mb-1 block text-[13px] font-medium text-ink-2;
 }
 .card {
-  @apply rounded-xl border border-line bg-white;
+  @apply rounded-lg border border-line bg-white;
 }
 .eyebrow {
-  @apply font-mono text-[11px] uppercase tracking-[0.14em] text-ink-2;
+  @apply text-[13px] font-medium text-ink-2;
 }
 .tbl {
   @apply w-full text-sm;
+  font-variant-numeric: tabular-nums;
 }
 .tbl th {
-  @apply border-b border-line px-3 py-2 text-left font-mono text-[11px] font-normal uppercase tracking-wider text-ink-2;
+  @apply border-b border-ink/15 px-3 py-2 text-left text-xs font-semibold text-ink-2 first:pl-0;
 }
 .tbl td {
-  @apply border-b border-line/70 px-3 py-2 align-top;
+  @apply border-b border-line/80 px-3 py-2.5 align-top first:pl-0;
 }
 .tbl tr:last-child td {
   @apply border-b-0;
 }
+.tbl tbody tr {
+  @apply transition-colors duration-100 hover:bg-wash/60;
+}
 
 @media print {
   .no-print { display: none !important; }
-  body { background: white; }
 }
 
 @media (prefers-reduced-motion: reduce) {

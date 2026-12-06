@@ -1,52 +1,63 @@
 import Link from "next/link";
 import type { SessionUser } from "@/lib/auth";
 import { logout } from "@/app/actions/auth";
-import { NavLinks } from "./nav-links";
+import { NavLinks, type NavGroup } from "./nav-links";
 
-const NAV: Record<string, { href: string; label: string }[]> = {
+const NAV: Record<string, NavGroup[]> = {
   student: [
-    { href: "/student", label: "Overview" }, { href: "/student/profile", label: "Skill profile" }, { href: "/student/targets", label: "Target companies" },
-    { href: "/student/mock", label: "Mock drive" }, { href: "/student/path", label: "Learning path" }, { href: "/student/drives", label: "My drives" },
-    { href: "/student/privacy", label: "Privacy & consent" },
+    { items: [{ href: "/student", label: "Overview" }] },
+    { label: "Prove", items: [{ href: "/student/profile", label: "Skill profile" }, { href: "/student/mock", label: "Mock drive" }, { href: "/student/path", label: "Learning path" }] },
+    { label: "Get placed", items: [{ href: "/student/targets", label: "Target companies" }, { href: "/student/drives", label: "My drives" }] },
+    { label: "You", items: [{ href: "/student/privacy", label: "Privacy & consent" }] },
   ],
   officer: [
-    { href: "/officer", label: "Dashboard" }, { href: "/officer/agents", label: "Approvals" }, { href: "/officer/students", label: "Students" },
-    { href: "/officer/market", label: "Industry demand" }, { href: "/officer/drives", label: "Drives & calendar" }, { href: "/officer/rules", label: "Eligibility rules" },
-    { href: "/officer/mail", label: "Company outreach" }, { href: "/officer/mock", label: "Mock drive setup" }, { href: "/officer/fairness", label: "Fairness check" },
-    { href: "/officer/reports", label: "Reports & export" }, { href: "/officer/audit", label: "Audit & access" },
+    { items: [{ href: "/officer", label: "Dashboard" }, { href: "/officer/agents", label: "Approvals" }] },
+    { label: "Cohort", items: [{ href: "/officer/students", label: "Students" }, { href: "/officer/market", label: "Industry demand" }, { href: "/officer/mock", label: "Mock drive setup" }] },
+    { label: "Drives", items: [{ href: "/officer/drives", label: "Drives & calendar" }, { href: "/officer/rules", label: "Eligibility rules" }, { href: "/officer/mail", label: "Company outreach" }] },
+    { label: "Oversight", items: [{ href: "/officer/fairness", label: "Fairness check" }, { href: "/officer/reports", label: "Reports & export" }, { href: "/officer/audit", label: "Audit & access" }] },
   ],
-  recruiter: [{ href: "/recruiter", label: "Candidate search" }, { href: "/recruiter/drives", label: "My drives" }],
-  uni_admin: [{ href: "/university", label: "University overview" }],
+  recruiter: [{ items: [{ href: "/recruiter", label: "Candidate search" }, { href: "/recruiter/drives", label: "My drives" }] }],
+  uni_admin: [{ items: [{ href: "/university", label: "University overview" }] }],
 };
 NAV.dept_head = NAV.officer;
 
 const ROLE_LABEL: Record<string, string> = { student: "Student", officer: "T&P Officer", dept_head: "Department head", recruiter: "Recruiter", uni_admin: "University admin" };
 
+/** The wordmark's mark is the verification ladder at full height: the product's one idea. */
+export function Wordmark({ size = "md" }: { size?: "md" | "lg" }) {
+  const h = size === "lg" ? [6, 10, 14, 18] : [5, 8, 11, 14];
+  return (
+    <span className="inline-flex items-end gap-2">
+      <span className="flex items-end gap-[2px] pb-[3px]" aria-hidden>
+        {h.map((x, i) => <span key={i} className="w-[5px] rounded-[1.5px]" style={{ height: x, background: i === 3 ? "var(--color-brand)" : "var(--color-ink)" }} />)}
+      </span>
+      <span className={`font-display font-extrabold leading-none tracking-[-0.02em] ${size === "lg" ? "text-2xl" : "text-xl"}`}>Proofline</span>
+    </span>
+  );
+}
+
 export function Shell({ user, children }: { user: SessionUser; children: React.ReactNode }) {
+  const scope = user.tenant_name ?? "Western State Technical University";
   return (
     <div className="flex min-h-screen flex-col md:flex-row">
-      <aside className="no-print flex shrink-0 flex-col bg-ink text-white md:sticky md:top-0 md:h-screen md:w-60">
-        <Link href="/" className="flex items-baseline gap-2 px-5 pb-4 pt-5">
-          <span className="font-display text-xl font-extrabold tracking-tight">Proofline</span>
-          <span className="font-mono text-[10px] text-white/50">v1</span>
-        </Link>
-        <div className="mx-4 mb-4 rounded-lg border border-white/15 bg-white/5 px-3 py-2">
-          <p className="font-mono text-[10px] uppercase tracking-widest text-white/50">{user.role === "uni_admin" ? "University scope" : "Tenant"}</p>
-          <p className="text-sm font-medium leading-snug">{user.tenant_name ?? "Western State Technical University"}</p>
-          <p className="mt-1 flex items-center gap-1 font-mono text-[10px] text-emerald-300">
-            <span aria-hidden>■</span>{user.role === "uni_admin" ? "aggregates only, no student rows" : "data isolated by Postgres RLS"}
-          </p>
+      <aside className="no-print flex shrink-0 flex-col border-b border-line bg-wash md:sticky md:top-0 md:h-screen md:w-60 md:border-b-0 md:border-r">
+        <Link href="/" className="px-5 pb-5 pt-6 focus-visible:outline-2 focus-visible:outline-ink" aria-label="Proofline home"><Wordmark /></Link>
+        <div className="px-5 pb-4">
+          <p className="text-sm font-semibold leading-snug">{scope}</p>
+          <p className="mt-0.5 text-xs text-ink-2">{user.role === "uni_admin" ? "Aggregates only. No student rows cross colleges." : "Separate tenant. Isolated by row-level security."}</p>
         </div>
-        <NavLinks items={NAV[user.role] ?? []} />
-        <div className="mt-auto border-t border-white/10 px-5 py-4 text-sm">
-          <p className="font-medium">{user.name}</p>
-          <p className="text-xs text-white/60">{ROLE_LABEL[user.role]}{user.branch ? ` · ${user.branch}` : ""}</p>
+        <NavLinks groups={NAV[user.role] ?? []} />
+        <div className="mt-auto hidden border-t border-line px-5 py-4 md:block">
+          <p className="text-sm font-semibold">{user.name}</p>
+          <p className="text-xs text-ink-2">{ROLE_LABEL[user.role]}{user.branch ? ` · ${user.branch}` : ""}</p>
           <form action={logout} className="mt-2">
-            <button className="text-xs text-white/70 underline-offset-2 hover:text-white hover:underline">Switch user</button>
+            <button className="text-xs font-medium text-ink-2 underline decoration-line underline-offset-4 hover:text-ink hover:decoration-ink">Switch user</button>
           </form>
         </div>
       </aside>
-      <main className="ledger min-w-0 flex-1 px-5 py-7 md:px-10">{children}</main>
+      <main className="min-w-0 flex-1 px-5 py-8 md:px-10 lg:px-12">
+        <div className="mx-auto max-w-[84rem]">{children}</div>
+      </main>
     </div>
   );
 }

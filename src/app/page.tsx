@@ -58,12 +58,12 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ m
                     <li key={p.id}>
                       <form action={login}>
                         <input type="hidden" name="userId" value={p.id} />
-                        <button className="group flex w-full items-center justify-between rounded-lg border border-line px-3 py-2 text-left transition-colors hover:border-violet hover:bg-violet-soft focus-visible:outline-2 focus-visible:outline-violet">
+                        <button className="group flex w-full items-center justify-between rounded-lg border border-line px-3 py-2 text-left transition-colors hover:border-accent hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-accent">
                           <span>
                             <span className="block text-sm font-medium">{p.name}</span>
                             <span className="block text-xs text-ink-2">{p.title}</span>
                           </span>
-                          <span className="font-mono text-[10px] uppercase tracking-wider text-ink-2 group-hover:text-violet">{ROLE_LABEL[p.role]} →</span>
+                          <span className="font-mono text-xs uppercase tracking-wider text-ink-2 group-hover:text-accent">{ROLE_LABEL[p.role]} →</span>
                         </button>
                       </form>
                     </li>

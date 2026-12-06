@@ -53,8 +53,8 @@ export default async function Targets({ searchParams }: { searchParams: Promise<
                 return (
                   <li key={r.id}>
                     <div className="flex items-center justify-between text-sm">
-                      <span>{r.name} {r.id === d.s.target_role && <Pill tone="violet">target</Pill>}</span>
-                      <span className="font-mono text-[10px] text-ink-2">O*NET {r.onet} · NSQF {r.nsqf}</span>
+                      <span>{r.name} {r.id === d.s.target_role && <Pill tone="accent">target</Pill>}</span>
+                      <span className="font-mono text-xs text-ink-2">O*NET {r.onet} · NSQF {r.nsqf}</span>
                     </div>
                     <Meter value={g.readiness} />
                   </li>

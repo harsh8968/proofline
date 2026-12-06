@@ -35,7 +35,7 @@ export default async function AttemptPage({ params }: { params: Promise<{ id: st
       <PageHeader eyebrow={`Mock drive #${a.id} · ${role.name}`} title={a.stage === "done" ? "Your personal report" : `Round ${STAGES.indexOf(a.stage) + 1} of 3`}>
         <ol className="mt-1 flex flex-wrap gap-2" aria-label="Progress">
           {["Aptitude", "Machine test", "Interview", "Report"].map((s, i) => (
-            <li key={s}><Pill tone={i < STAGES.indexOf(a.stage) ? "good" : i === STAGES.indexOf(a.stage) ? "violet" : "neutral"}>{s}</Pill></li>
+            <li key={s}><Pill tone={i < STAGES.indexOf(a.stage) ? "good" : i === STAGES.indexOf(a.stage) ? "accent" : "neutral"}>{s}</Pill></li>
           ))}
         </ol>
       </PageHeader>
@@ -49,8 +49,8 @@ export default async function AttemptPage({ params }: { params: Promise<{ id: st
               <p className="text-sm"><span className="mr-2 font-mono text-xs text-ink-2">Q{i + 1} · {q.topic}</span>{q.prompt}</p>
               <div className="mt-2 grid gap-1.5 sm:grid-cols-4">
                 {q.options.map((o) => (
-                  <label key={o} className="flex cursor-pointer items-center gap-2 rounded-md border border-line px-3 py-1.5 text-sm has-[:checked]:border-violet has-[:checked]:bg-violet-soft">
-                    <input type="radio" name={`q${q.id}`} value={o} className="accent-violet" /> {o}
+                  <label key={o} className="flex cursor-pointer items-center gap-2 rounded-md border border-line px-3 py-1.5 text-sm has-[:checked]:border-accent has-[:checked]:bg-accent-soft">
+                    <input type="radio" name={`q${q.id}`} value={o} className="accent-[color:var(--color-accent)]" /> {o}
                   </label>
                 ))}
               </div>
@@ -115,7 +115,7 @@ export default async function AttemptPage({ params }: { params: Promise<{ id: st
             </ul>
             {a.interview.answers && (
               <details className="mt-4 text-sm">
-                <summary className="cursor-pointer text-violet">Interview answers and what you covered</summary>
+                <summary className="cursor-pointer text-accent">Interview answers and what you covered</summary>
                 <ul className="mt-2 space-y-2">
                   {a.interview.answers.map((x) => <li key={x.id}><p className="font-medium">{x.prompt} <span className="font-mono text-xs">{x.score}/4</span></p><p className="text-xs text-ink-2">Covered: {x.hit.join(", ") || "none"} · Missed: {x.missed.join(", ") || "none"}</p></li>)}
                 </ul>

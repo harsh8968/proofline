@@ -31,7 +31,7 @@ export default async function StudentHome() {
     <>
       <PageHeader eyebrow={`${d.s.branch} · Batch ${d.s.batch} · Roll ${d.s.roll}`} title={`Hi ${d.s.name.split(" ")[0]}, here's where you stand`}>
         Target role: <strong className="text-ink">{role?.name ?? "not set"}</strong>. Only verified skills count toward readiness.
-        {isMinor(d.s.dob) && <span className="ml-2"><Pill tone="violet">Under 18: no behavioural tracking</Pill></span>}
+        {isMinor(d.s.dob) && <span className="ml-2"><Pill tone="accent">Under 18: no behavioural tracking</Pill></span>}
       </PageHeader>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label={`Readiness · ${role?.name ?? "—"}`} value={gap.readiness} unit="%" tone={gap.readiness >= 70 ? "good" : gap.readiness >= 45 ? "warn" : "bad"} note="Weighted by required skills" />
@@ -41,7 +41,7 @@ export default async function StudentHome() {
       </div>
 
       {d.flag && (
-        <p className="mt-4 rounded-lg border border-violet/30 bg-violet-soft px-4 py-3 text-sm text-ink">
+        <p className="mt-4 rounded-lg border border-accent/30 bg-accent-soft px-4 py-3 text-sm text-ink">
           Your T&amp;P officer has assigned <strong>{d.flag.mentor}</strong> as your placement mentor. They&rsquo;ll help you work through your learning path before drive season.
         </p>
       )}

@@ -70,7 +70,7 @@ export default async function Students({ searchParams }: { searchParams: Promise
                   <td><Meter value={s.ready} /></td>
                   <td className="font-mono text-xs">{mock.has(s.id) ? `${mock.get(s.id)}%` : "—"}</td>
                   <td className="font-mono text-xs">{s.cgpa}{s.backlogs ? <span className="text-expired"> · {s.backlogs}B</span> : ""}</td>
-                  <td>{flag ? <Pill tone="violet">Mentor: {flag.mentor}</Pill> : null}</td>
+                  <td>{flag ? <Pill tone="accent">Mentor: {flag.mentor}</Pill> : null}</td>
                 </tr>
               );
             })}

@@ -28,8 +28,8 @@ export default async function MockHome({ searchParams }: { searchParams: Promise
             <fieldset className="space-y-1.5">
               <legend className="sr-only">Role</legend>
               {ROLES.map((r) => (
-                <label key={r.id} className="flex cursor-pointer items-center gap-2 rounded-md border border-line px-3 py-2 text-sm has-[:checked]:border-violet has-[:checked]:bg-violet-soft">
-                  <input type="radio" name="role" value={r.id} defaultChecked={r.id === d.s.target_role} className="accent-violet" /> {r.name}
+                <label key={r.id} className="flex cursor-pointer items-center gap-2 rounded-md border border-line px-3 py-2 text-sm has-[:checked]:border-accent has-[:checked]:bg-accent-soft">
+                  <input type="radio" name="role" value={r.id} defaultChecked={r.id === d.s.target_role} className="accent-[color:var(--color-accent)]" /> {r.name}
                 </label>
               ))}
             </fieldset>
@@ -46,7 +46,7 @@ export default async function MockHome({ searchParams }: { searchParams: Promise
                     <td className="font-mono text-xs">{fmtDate(a.created_at)}</td>
                     <td>{ROLE_BY_ID[a.role]?.name}</td>
                     {a.report ? a.report.rounds.map((r) => <td key={r.name} className="font-mono">{r.score}/{r.max}</td>) : <td colSpan={3} className="text-xs text-ink-2">In progress: {a.stage}</td>}
-                    <td><Link className="text-sm text-violet underline" href={`/student/mock/${a.id}`}>{a.report ? "Report" : "Continue"}</Link></td>
+                    <td><Link className="text-sm text-accent underline" href={`/student/mock/${a.id}`}>{a.report ? "Report" : "Continue"}</Link></td>
                   </tr>
                 ))}
               </tbody>

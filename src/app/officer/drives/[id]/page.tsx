@@ -53,9 +53,9 @@ export default async function DriveDetail({ params, searchParams }: { params: Pr
                 const failed = x.results.filter((r) => !r.pass);
                 return (
                   <tr key={x.id}>
-                    <td><span className="font-medium">{x.name}</span><span className="block font-mono text-[11px] text-ink-2">{x.branch} · rules v{x.rule_version}</span></td>
+                    <td><span className="font-medium">{x.name}</span><span className="block font-mono text-xs text-ink-2">{x.branch} · rules v{x.rule_version}</span></td>
                     <td><Pill tone={x.eligible ? "good" : "bad"}>{x.eligible ? "Eligible" : "Not eligible"}</Pill></td>
-                    <td className="text-xs">{failed.map((r) => r.plain).join(" ") || "—"}{x.override_reason && <span className="block text-violet">Override: {x.override_reason}</span>}</td>
+                    <td className="text-xs">{failed.map((r) => r.plain).join(" ") || "—"}{x.override_reason && <span className="block text-accent">Override: {x.override_reason}</span>}</td>
                     <td className="text-xs">{x.status.replace("_", " ")}</td>
                     {canDecide && (
                       <td>
@@ -71,7 +71,7 @@ export default async function DriveDetail({ params, searchParams }: { params: Pr
               })}
             </tbody>
           </table>
-          {d.decisions.length > 25 && show !== "all" && <Link href={`?show=all`} className="mt-2 inline-block text-sm text-violet underline">Show all {d.decisions.length}</Link>}
+          {d.decisions.length > 25 && show !== "all" && <Link href={`?show=all`} className="mt-2 inline-block text-sm text-accent underline">Show all {d.decisions.length}</Link>}
         </Card>
 
         <div className="space-y-5">
@@ -82,7 +82,7 @@ export default async function DriveDetail({ params, searchParams }: { params: Pr
                 <ul className="mb-3 max-h-72 space-y-1 overflow-y-auto text-sm">
                   {proposed.map((a) => (
                     <li key={a.id} className="flex items-center justify-between gap-2">
-                      <span>{a.name} <span className="font-mono text-[11px] text-ink-2">{a.branch}</span>{a.recruiter_note && <span className="block text-xs text-ink-2">Recruiter: {a.recruiter_note}</span>}</span>
+                      <span>{a.name} <span className="font-mono text-xs text-ink-2">{a.branch}</span>{a.recruiter_note && <span className="block text-xs text-ink-2">Recruiter: {a.recruiter_note}</span>}</span>
                       <label className="flex items-center gap-1 text-xs text-ink-2"><input type="checkbox" name="remove" value={a.student_id} /> remove</label>
                     </li>
                   ))}
@@ -98,7 +98,7 @@ export default async function DriveDetail({ params, searchParams }: { params: Pr
               <tbody>
                 {d.apps.filter((a) => a.stage !== "proposed_shortlist").map((a) => (
                   <tr key={a.id}>
-                    <td>{a.name}<span className="block font-mono text-[11px] text-ink-2">{a.branch}</span></td>
+                    <td>{a.name}<span className="block font-mono text-xs text-ink-2">{a.branch}</span></td>
                     <td><Pill tone={a.stage === "offered" || a.stage === "accepted" ? "good" : a.stage === "rejected" ? "bad" : "neutral"}>{a.stage}</Pill></td>
                     <td>{a.stage === "interview" && canDecide && (
                       <div className="flex gap-1">

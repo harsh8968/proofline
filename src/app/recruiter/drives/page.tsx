@@ -44,8 +44,8 @@ export default async function RecruiterDrives({ searchParams }: { searchParams: 
                           const match = dr.jd_skills.filter((k) => (a.verified ?? []).includes(k));
                           return (
                             <tr key={a.id}>
-                              <td>{a.stage === "applied" && <input type="checkbox" name="pick" value={a.student_id} aria-label={`Shortlist ${a.name}`} className="accent-violet" />}</td>
-                              <td>{a.name}<span className="block font-mono text-[11px] text-ink-2">{a.branch}</span></td>
+                              <td>{a.stage === "applied" && <input type="checkbox" name="pick" value={a.student_id} aria-label={`Shortlist ${a.name}`} className="accent-[color:var(--color-accent)]" />}</td>
+                              <td>{a.name}<span className="block font-mono text-xs text-ink-2">{a.branch}</span></td>
                               <td className="text-xs">{match.length}/{dr.jd_skills.length}: {match.map(skillName).join(", ") || "none"}</td>
                               <td><Pill tone={a.stage === "offered" ? "good" : a.stage === "rejected" ? "bad" : a.stage === "proposed_shortlist" ? "warn" : "neutral"}>{a.stage === "proposed_shortlist" ? "awaiting officer" : a.stage}</Pill></td>
                             </tr>
@@ -58,7 +58,7 @@ export default async function RecruiterDrives({ searchParams }: { searchParams: 
                 )}
                 {apps.some((a) => a.stage === "interview") && (
                   <details className="mt-3 text-sm">
-                    <summary className="cursor-pointer text-violet">Interview feedback</summary>
+                    <summary className="cursor-pointer text-accent">Interview feedback</summary>
                     {apps.filter((a) => a.stage === "interview").map((a) => (
                       <form key={a.id} action={giveFeedback} className="mt-2 flex gap-2">
                         <input type="hidden" name="app" value={a.id} />

@@ -7,7 +7,7 @@ import { Card, Flash, PageHeader, Pill, fmtDate } from "@/components/ui";
 
 interface Ev { id: number; drive_id: number; kind: string; starts_at: string; ends_at: string; venue: string; company: string; title: string; status: string; upcoming: boolean }
 
-const STATUS_TONE: Record<string, "good" | "warn" | "violet" | "neutral"> = { scheduled: "violet", shortlisting: "warn", interviews: "warn", closed: "neutral" };
+const STATUS_TONE: Record<string, "good" | "warn" | "accent" | "neutral"> = { scheduled: "accent", shortlisting: "warn", interviews: "warn", closed: "neutral" };
 
 export default async function Drives({ searchParams }: { searchParams: Promise<{ msg?: string }> }) {
   const { msg } = await searchParams;
@@ -47,11 +47,11 @@ export default async function Drives({ searchParams }: { searchParams: Promise<{
                     <li key={e.id} className="flex items-stretch gap-3">
                       <span className="flex w-12 shrink-0 flex-col items-center justify-center rounded-md bg-ink py-1 text-white">
                         <span className="font-display text-lg font-bold leading-none">{s.toLocaleDateString("en-IN", { day: "numeric", timeZone: "Asia/Kolkata" })}</span>
-                        <span className="font-mono text-[9px] uppercase">{s.toLocaleDateString("en-IN", { weekday: "short", timeZone: "Asia/Kolkata" })}</span>
+                        <span className="text-xs">{s.toLocaleDateString("en-IN", { weekday: "short", timeZone: "Asia/Kolkata" })}</span>
                       </span>
-                      <Link href={`/officer/drives/${e.drive_id}`} className="flex-1 rounded-md border border-line px-3 py-1.5 text-sm hover:border-violet">
+                      <Link href={`/officer/drives/${e.drive_id}`} className="flex-1 rounded-md border border-line px-3 py-1.5 text-sm hover:border-accent">
                         <span className="font-medium">{e.company}</span> · {e.kind}
-                        <span className="block font-mono text-[11px] text-ink-2">{s.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" })}–{new Date(e.ends_at).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" })} · {e.venue}</span>
+                        <span className="block font-mono text-xs text-ink-2">{s.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" })}–{new Date(e.ends_at).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" })} · {e.venue}</span>
                       </Link>
                     </li>
                   );
@@ -84,7 +84,7 @@ export default async function Drives({ searchParams }: { searchParams: Promise<{
                 {d.drives.map((x) => (
                   <tr key={x.id}>
                     <td><Link href={`/officer/drives/${x.id}`} className="font-medium hover:underline">{x.company}</Link><span className="block text-xs text-ink-2">{x.title} · ₹{x.ctc} LPA</span></td>
-                    <td><Pill tone={STATUS_TONE[x.status] ?? "neutral"}>{x.status}</Pill>{Number(x.pending) > 0 && <span className="block text-[11px] text-observed">{x.pending} decisions to review</span>}</td>
+                    <td><Pill tone={STATUS_TONE[x.status] ?? "neutral"}>{x.status}</Pill>{Number(x.pending) > 0 && <span className="block text-xs text-observed">{x.pending} decisions to review</span>}</td>
                     <td className="font-mono text-xs">{x.apps}</td>
                     <td className="font-mono text-xs">{x.offers}</td>
                   </tr>

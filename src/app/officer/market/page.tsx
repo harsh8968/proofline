@@ -61,7 +61,7 @@ export default async function Market({ searchParams }: { searchParams: Promise<{
             </form>
           </Card>
           <Card eyebrow="Recent recruiter JDs" title="Parsed skills">
-            <ul className="space-y-2 text-sm">{d.jds.map((j) => <li key={j.id}><span className="font-medium">{j.company ?? "Market"}: {j.title}</span> <span className="font-mono text-[11px] text-ink-2">{fmtDate(j.posted_at)}</span><p className="text-xs text-ink-2">{j.skills.map(skillName).join(", ")}</p></li>)}</ul>
+            <ul className="space-y-2 text-sm">{d.jds.map((j) => <li key={j.id}><span className="font-medium">{j.company ?? "Market"}: {j.title}</span> <span className="font-mono text-xs text-ink-2">{fmtDate(j.posted_at)}</span><p className="text-xs text-ink-2">{j.skills.map(skillName).join(", ")}</p></li>)}</ul>
           </Card>
         </div>
       </div>

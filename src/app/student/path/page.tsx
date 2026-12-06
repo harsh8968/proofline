@@ -15,7 +15,7 @@ export default async function Path({ searchParams }: { searchParams: Promise<{ m
     p: await one<{ id: number; role: string; items: PathItem[]; basis: { report?: string }; created_at: string }>(tx, "select * from learning_paths where student_id=$1 order by created_at desc limit 1", [sid]),
     states: await skillStates(tx, sid),
   }));
-  if (!d.p) return (<><PageHeader eyebrow="Learning path" title="No path yet" /><Empty>Take a <Link className="text-violet underline" href="/student/mock">mock drive</Link> first. Your path is built from its report and your role gaps.</Empty></>);
+  if (!d.p) return (<><PageHeader eyebrow="Learning path" title="No path yet" /><Empty>Take a <Link className="text-accent underline" href="/student/mock">mock drive</Link> first. Your path is built from its report and your role gaps.</Empty></>);
   const done = d.p.items.filter((i) => i.status !== "todo").length;
   const skills = [...new Set(d.p.items.map((i) => i.skill))];
 
@@ -25,17 +25,17 @@ export default async function Path({ searchParams }: { searchParams: Promise<{ m
         Built from: <strong className="text-ink">{d.p.basis.report}</strong> Each project produces evidence that can verify the skill. Completing a course alone does not.
       </PageHeader>
       <Flash msg={msg} />
-      <div className="mb-5 max-w-md"><Meter value={Math.round((done / d.p.items.length) * 100)} tone="var(--color-violet)" /></div>
+      <div className="mb-5 max-w-md"><Meter value={Math.round((done / d.p.items.length) * 100)} tone="var(--color-accent)" /></div>
       <div className="grid gap-5 xl:grid-cols-[1.6fr_1fr]">
         <div className="space-y-3">
           {d.p.items.map((it) => (
             <div key={it.id} className={`card p-4 ${it.status !== "todo" ? "opacity-75" : ""}`}>
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-ink-2">{it.kind} · {skillName(it.skill)}</p>
+                  <p className="text-xs font-semibold capitalize text-ink-2">{it.kind} · {skillName(it.skill)}</p>
                   <p className="font-medium">{it.title}</p>
                 </div>
-                <Pill tone={it.status === "done" ? "good" : it.status === "submitted" ? "violet" : "neutral"}>{it.status === "todo" ? "To do" : it.status === "submitted" ? "Awaiting mentor" : "Done"}</Pill>
+                <Pill tone={it.status === "done" ? "good" : it.status === "submitted" ? "accent" : "neutral"}>{it.status === "todo" ? "To do" : it.status === "submitted" ? "Awaiting mentor" : "Done"}</Pill>
               </div>
               <p className="mt-1 text-sm text-ink-2">{it.detail}</p>
               <p className="mt-1 text-xs"><span className="text-ink-2">Produces:</span> {it.proof}</p>

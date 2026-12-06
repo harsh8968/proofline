@@ -31,7 +31,7 @@ export default async function Resume() {
           <h2 className="eyebrow">Verified skills</h2>
           <p className="mt-1">{verified.map((k) => skillName(k.skill)).join(" · ") || "None verified yet"}</p>
           {linked.length > 0 && <p className="mt-1 text-ink-2">Also working on: {linked.map((k) => skillName(k.skill)).join(", ")}</p>}
-          <p className="mt-1 font-mono text-[10px] text-ink-2">Each verified skill is backed by code, a test score or a mentor sign-off. Ask {u.tenant_name} for the evidence trail.</p>
+          <p className="mt-1 font-mono text-xs text-ink-2">Each verified skill is backed by code, a test score or a mentor sign-off. Ask {u.tenant_name} for the evidence trail.</p>
         </section>
         <section className="mt-4">
           <h2 className="eyebrow">Projects</h2>
