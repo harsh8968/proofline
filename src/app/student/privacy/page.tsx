@@ -85,7 +85,7 @@ export default async function Privacy({ searchParams }: { searchParams: Promise<
 
       <Card eyebrow="In plain words" title="Why every score was given" className="mt-5">
         {!minor && (
-          <div className="mb-4 rounded-md bg-paper p-3 text-sm">
+          <div className="mb-4 rounded-md bg-wash p-3 text-sm">
             <p className="font-medium">Placement outlook factors (what the forecasting model uses, before any officer review):</p>
             <ul className="mt-1 list-disc pl-5 text-ink-2">{pr.factors.map((f) => <li key={f.label}>{f.label}: {f.detail} ({f.contribution >= 0 ? "helps" : "holds back"})</li>)}</ul>
             <p className="mt-1 text-xs text-ink-2">You&rsquo;re never labelled &ldquo;at risk&rdquo; automatically. Only an officer can confirm that, and only to assign you a mentor.</p>

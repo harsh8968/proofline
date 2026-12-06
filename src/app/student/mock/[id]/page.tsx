@@ -106,7 +106,7 @@ export default async function AttemptPage({ params }: { params: Promise<{ id: st
                 </li>
               ))}
             </ul>
-            <p className="mt-4 rounded-md bg-paper px-3 py-2 font-display text-lg font-bold">{a.report.summary}</p>
+            <p className="mt-4 rounded-md bg-wash px-3 py-2 font-display text-lg font-bold">{a.report.summary}</p>
             <Link href="/student/path" className="btn btn-primary mt-3">See my learning path</Link>
           </Card>
           <Card eyebrow="Where marks were lost" title="Weak areas">
