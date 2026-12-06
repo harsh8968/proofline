@@ -30,7 +30,7 @@ export default async function Audit({ searchParams }: { searchParams: Promise<{ 
           <p className="text-xs text-ink-2">{v.checked} entries re-hashed just now (SHA-256)</p>
         </div>
         <div className="card px-4 py-3"><p className="eyebrow">Isolation</p><p className="font-display text-2xl font-bold">Postgres RLS</p><p className="text-xs text-ink-2">FORCE row-level security on {`24`} tables; app runs as a non-owner role</p></div>
-        <div className="card px-4 py-3"><p className="eyebrow">Latest hash</p><p className="break-all font-mono text-xs">{d.chain.at(-1)?.hash}</p></div>
+        <div className="card px-4 py-3"><p className="eyebrow">Latest hash</p><p className="code break-all">{d.chain.at(-1)?.hash}</p></div>
       </div>
       <div className="grid gap-x-12 gap-y-10 xl:grid-cols-[1.6fr_1fr]">
         <Card eyebrow={`Most recent ${recent.length} of ${d.chain.length}`} title="Audit trail">
@@ -45,7 +45,7 @@ export default async function Audit({ searchParams }: { searchParams: Promise<{ 
                     <td className="font-mono text-xs">{r.actor}</td>
                     <td className="text-xs">{r.action}</td>
                     <td className="font-mono text-xs">{r.entity}{r.entity_id ? `:${r.entity_id}` : ""}</td>
-                    <td className="font-mono text-xs text-ink-2" title={`prev ${r.prev_hash}`}>{r.hash.slice(0, 10)}…</td>
+                    <td className="code text-ink-2" title={`prev ${r.prev_hash}`}>{r.hash.slice(0, 10)}…</td>
                   </tr>
                 ))}
               </tbody>

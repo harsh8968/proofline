@@ -59,10 +59,10 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ m
             </div>
             <ul className="divide-y divide-line">
               {SPECIMEN.map((s) => (
-                <li key={s.skill} className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-0.5 py-3">
+                <li key={s.skill} className="grid items-center gap-x-4 gap-y-1 py-3 sm:grid-cols-[1fr_auto]">
                   <span className="text-sm font-semibold">{s.skill}</span>
                   <Ladder state={s.state} />
-                  <span className="col-span-2 text-xs text-ink-2">{s.proof}</span>
+                  <span className="text-xs text-ink-2 sm:col-span-2">{s.proof}</span>
                 </li>
               ))}
             </ul>

@@ -33,7 +33,7 @@ export default async function StudentHome() {
         Target role: <strong className="text-ink">{role?.name ?? "not set"}</strong>. Only verified skills count toward readiness.
         {isMinor(d.s.dob) && <span className="ml-2"><Pill tone="accent">Under 18: no behavioural tracking</Pill></span>}
       </PageHeader>
-      <div className="grid gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label={`Readiness · ${role?.name ?? "—"}`} value={gap.readiness} unit="%" tone={gap.readiness >= 70 ? "good" : gap.readiness >= 45 ? "warn" : "bad"} note="Weighted by required skills" />
         <Stat label="Verified skills" value={count("verified")} note={`${count("evidence_linked")} evidence-linked · ${count("claimed")} claimed`} />
         <Stat label="Expired" value={count("expired")} tone={count("expired") ? "bad" : undefined} note="Need fresh evidence" />

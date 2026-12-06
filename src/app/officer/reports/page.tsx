@@ -38,7 +38,7 @@ export default async function Reports() {
         </>}>
         One view of every outcome metric. CSV files open directly in Excel; &ldquo;Save as PDF&rdquo; prints this page.
       </PageHeader>
-      <div className="grid gap-y-6 sm:grid-cols-3 xl:grid-cols-6">
+      <div className="grid grid-cols-2 gap-y-6 sm:grid-cols-3 xl:grid-cols-6">
         <Stat label="Placement rate" value={d.m.placementRate} unit="%" />
         <Stat label="Skill coverage" value={d.m.verifiedCoverage} unit="%" />
         <Stat label="Gap closure" value={d.m.gapClosure} unit="%" />
