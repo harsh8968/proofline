@@ -24,7 +24,8 @@ export default async function AttemptPage({ params }: { params: Promise<{ id: st
     if (!a) return null;
     const apt = a.stage === "aptitude" ? await rows<{ id: number; topic: string; prompt: string; options: string[] }>(tx, "select id, topic, prompt, options from questions where id = any($1)", [a.aptitude.ids]) : [];
     const iq = a.stage === "interview" ? await rows<{ id: number; topic: string; prompt: string }>(tx, "select id, topic, prompt from interview_questions where id = any($1)", [a.interview.ids]) : [];
-    return { a, apt: a.aptitude.ids.map((qid) => apt.find((q) => q.id === qid)).filter(Boolean) as typeof apt, iq };
+    // Seeded attempts keep only a score summary (no question ids), so ids may be absent.
+    return { a, apt: (a.aptitude.ids ?? []).map((qid) => apt.find((q) => q.id === qid)).filter(Boolean) as typeof apt, iq };
   });
   if (!d) notFound();
   const { a } = d;
