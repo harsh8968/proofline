@@ -2,7 +2,7 @@ import { requireRole } from "@/lib/auth";
 import { one, rows, withTenant } from "@/lib/db";
 import { giveFeedback, postRequirement, proposeShortlist } from "@/app/actions/recruiter";
 import { skillName } from "@/lib/taxonomy";
-import { Card, Empty, Flash, PageHeader, Pill, fmtDate } from "@/components/ui";
+import { Card, Empty, Flash, PageHeader, Pill, fmtDate, Field } from "@/components/ui";
 
 export default async function RecruiterDrives({ searchParams }: { searchParams: Promise<{ msg?: string }> }) {
   const { msg } = await searchParams;
@@ -73,10 +73,10 @@ export default async function RecruiterDrives({ searchParams }: { searchParams: 
             );
           })}
         </div>
-        <Card eyebrow="Requirements" title="Share a new requirement">
-          <form action={postRequirement} className="space-y-2">
-            <input name="title" className="input" placeholder="Role title" required />
-            <textarea name="text" rows={8} className="input" placeholder="Paste the JD. Skills are matched to the shared taxonomy." required />
+        <Card surface title="Share a new requirement">
+          <form action={postRequirement} className="space-y-3">
+            <Field label="Role title"><input name="title" className="input" placeholder="e.g. Cloud Engineer" required /></Field>
+            <Field label="Job description"><textarea name="text" rows={8} className="input" placeholder="Paste the full text" required /></Field>
             <button className="btn w-full">Send to T&amp;P office</button>
           </form>
         </Card>

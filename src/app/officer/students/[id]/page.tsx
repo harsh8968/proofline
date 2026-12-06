@@ -6,7 +6,7 @@ import type { MockReport } from "@/lib/engine/mock";
 import { attest, recordParentalConsent } from "@/app/actions/officer";
 import { getEvidence, getSkills, getStudent, isMinor } from "@/lib/services/profile";
 import { ROLE_BY_ID, SKILLS, skillName } from "@/lib/taxonomy";
-import { Card, Flash, Ladder, PageHeader, Pill, Why, fmtDate } from "@/components/ui";
+import { Card, Flash, Ladder, PageHeader, Pill, Why, fmtDate, Field } from "@/components/ui";
 
 export default async function StudentDetail({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ msg?: string }> }) {
   const { id } = await params;
@@ -43,20 +43,20 @@ export default async function StudentDetail({ params, searchParams }: { params: 
           </ul>
         </Card>
         <div className="space-y-5">
-          <Card eyebrow="Integrity without AI-detection" title="Mentor sign-off">
-            <p className="mb-2 text-sm text-ink-2">After a repo walkthrough or a live modification task, record a sign-off. This verifies the skill. We never use AI-generated-code detection scores.</p>
-            <form action={attest} className="space-y-2">
+          <Card surface title="Record a mentor sign-off">
+            <p className="mb-3 text-sm text-ink-2">Verifies the skill. Integrity comes from walkthroughs, never AI-detection scores.</p>
+            <form action={attest} className="space-y-3">
               <input type="hidden" name="student" value={d.s.id} />
-              <select name="skill" className="input" aria-label="Skill">{SKILLS.map((s) => <option key={s.id} value={s.id}>{s.name} ({states[s.id] ?? "none"})</option>)}</select>
-              <select name="method" className="input" aria-label="Method"><option>Repo walkthrough</option><option>Live modification task</option><option>Lab viva</option></select>
+              <Field label="Skill"><select name="skill" className="input">{SKILLS.map((s) => <option key={s.id} value={s.id}>{s.name} ({states[s.id] ?? "none"})</option>)}</select></Field>
+              <Field label="How it was checked"><select name="method" className="input"><option>Repo walkthrough</option><option>Live modification task</option><option>Lab viva</option></select></Field>
               <button className="btn btn-ok w-full">Record sign-off</button>
             </form>
           </Card>
           {minor && !d.s.parental_consent && u.role === "officer" && (
-            <Card eyebrow="DPDP s.9" title="Verifiable parental consent">
+            <Card surface title="Record parental consent" eyebrow="Student is under 18">
               <form action={recordParentalConsent} className="space-y-2">
                 <input type="hidden" name="student" value={d.s.id} />
-                <input name="guardian" className="input" placeholder="Guardian name + how verified (e.g. signed form + OTP)" required />
+                <Field label="Guardian and how consent was verified"><input name="guardian" className="input" placeholder="e.g. A. Patil, signed form + OTP" required /></Field>
                 <button className="btn w-full">Record verified consent</button>
               </form>
             </Card>

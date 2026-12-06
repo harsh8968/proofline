@@ -3,7 +3,7 @@ import { requireRole } from "@/lib/auth";
 import { rows, withTenant } from "@/lib/db";
 import { createDrive } from "@/app/actions/officer";
 import { ROLES } from "@/lib/taxonomy";
-import { Card, Flash, PageHeader, Pill, fmtDate } from "@/components/ui";
+import { Card, Flash, PageHeader, Pill, fmtDate, Field } from "@/components/ui";
 
 interface Ev { id: number; drive_id: number; kind: string; starts_at: string; ends_at: string; venue: string; company: string; title: string; status: string; upcoming: boolean }
 
@@ -62,18 +62,18 @@ export default async function Drives({ searchParams }: { searchParams: Promise<{
         </Card>
         <div className="space-y-5">
           {u.role === "officer" && (
-            <Card eyebrow="Clash-checked" title="Schedule a drive">
-              <form action={createDrive} className="grid grid-cols-2 gap-2">
-                <select name="company" className="input col-span-2" aria-label="Company">{d.companies.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
-                <input name="title" className="input col-span-2" placeholder="Drive title, e.g. Graduate Engineer" required />
-                <select name="role" className="input" aria-label="Role">{ROLES.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}</select>
-                <input name="ctc" type="number" step="0.1" min="1" className="input" placeholder="CTC (LPA)" required />
-                <select name="ruleSet" className="input col-span-2" aria-label="Eligibility rules">{d.rules.map((r) => <option key={r.id} value={r.id}>{r.name} v{r.version}</option>)}</select>
-                <input name="date" type="date" className="input" aria-label="Date" required />
-                <input name="time" type="time" defaultValue="10:00" className="input" aria-label="Start time" />
-                <input name="hours" type="number" min="1" max="10" defaultValue="4" className="input" aria-label="Duration (hours)" />
-                <input name="venue" defaultValue="Main Auditorium" className="input" aria-label="Venue" />
-                <button className="btn btn-primary col-span-2">Check clashes and schedule</button>
+            <Card surface title="Schedule a drive" eyebrow="Checked against every event before it saves">
+              <form action={createDrive} className="grid grid-cols-2 gap-3">
+                <Field label="Company" className="col-span-2"><select name="company" className="input">{d.companies.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></Field>
+                <Field label="Drive title" className="col-span-2"><input name="title" className="input" placeholder="e.g. Graduate Engineer" required /></Field>
+                <Field label="Role"><select name="role" className="input">{ROLES.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}</select></Field>
+                <Field label="CTC (₹ LPA)"><input name="ctc" type="number" step="0.1" min="1" className="input" placeholder="e.g. 8.5" required /></Field>
+                <Field label="Eligibility rules" className="col-span-2"><select name="ruleSet" className="input">{d.rules.map((r) => <option key={r.id} value={r.id}>{r.name} v{r.version}</option>)}</select></Field>
+                <Field label="Date"><input name="date" type="date" className="input" required /></Field>
+                <Field label="Starts at"><input name="time" type="time" defaultValue="10:00" className="input" /></Field>
+                <Field label="Duration (hours)"><input name="hours" type="number" min="1" max="10" defaultValue="4" className="input" /></Field>
+                <Field label="Venue"><input name="venue" defaultValue="Main Auditorium" className="input" /></Field>
+                <button className="btn btn-primary col-span-2 mt-1">Check clashes and schedule</button>
               </form>
             </Card>
           )}

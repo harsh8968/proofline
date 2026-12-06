@@ -4,7 +4,7 @@ import { marketTrends } from "@/lib/engine/gap";
 import { addJD, runIndustryAgent } from "@/app/actions/officer";
 import { cohort } from "@/lib/services/metrics";
 import { skillName } from "@/lib/taxonomy";
-import { Card, Flash, PageHeader, Pill, fmtDate } from "@/components/ui";
+import { Card, Flash, PageHeader, Pill, fmtDate, Field } from "@/components/ui";
 
 export default async function Market({ searchParams }: { searchParams: Promise<{ msg?: string }> }) {
   const { msg } = await searchParams;
@@ -52,11 +52,11 @@ export default async function Market({ searchParams }: { searchParams: Promise<{
           <p className="mt-2 text-xs text-ink-2"><span className="inline-block h-2 w-3 bg-ink align-middle" /> demand · <span className="inline-block h-2 w-3 bg-verified/70 align-middle" /> share of batch verified</p>
         </Card>
         <div className="space-y-5">
-          <Card eyebrow="Ingest a recruiter JD" title="Paste a job description">
-            <form action={addJD} className="space-y-2">
-              <select name="company" className="input" aria-label="Company"><option value="">(Market / no company)</option>{d.companies.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
-              <input name="title" className="input" placeholder="Role title" required />
-              <textarea name="text" rows={6} className="input" placeholder="Paste the full JD. Skills are extracted against the ESCO-aligned taxonomy." required />
+          <Card surface title="Add a job description" eyebrow="Skills are matched to the taxonomy">
+            <form action={addJD} className="space-y-3">
+              <Field label="Company"><select name="company" className="input"><option value="">Market (no company)</option>{d.companies.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></Field>
+              <Field label="Role title"><input name="title" className="input" placeholder="e.g. Backend Engineer" required /></Field>
+              <Field label="Job description"><textarea name="text" rows={6} className="input" placeholder="Paste the full text" required /></Field>
               <button className="btn w-full">Parse and add</button>
             </form>
           </Card>

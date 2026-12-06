@@ -4,7 +4,7 @@ import { rows, withTenant } from "@/lib/db";
 import { APT_TOPICS, type MockReport } from "@/lib/engine/mock";
 import { addQuestion, generateInterviewQs, reviewInterviewQ, toggleQuestion } from "@/app/actions/officer";
 import { ROLES, ROLE_BY_ID, skillName } from "@/lib/taxonomy";
-import { Card, Flash, PageHeader, Pill, fmtDate } from "@/components/ui";
+import { Card, Flash, PageHeader, Pill, fmtDate, Field } from "@/components/ui";
 
 export default async function MockSetup({ searchParams }: { searchParams: Promise<{ msg?: string; topic?: string }> }) {
   const { msg, topic } = await searchParams;
@@ -45,10 +45,10 @@ export default async function MockSetup({ searchParams }: { searchParams: Promis
           <details className="mt-3">
             <summary className="cursor-pointer text-sm text-accent">Add an aptitude question</summary>
             <form action={addQuestion} className="mt-2 grid grid-cols-2 gap-2">
-              <select name="topic" className="input col-span-2" aria-label="Topic">{APT_TOPICS.map((t) => <option key={t}>{t}</option>)}</select>
-              <textarea name="prompt" className="input col-span-2" rows={2} placeholder="Question" required />
-              {[1, 2, 3, 4].map((i) => <input key={i} name={`o${i}`} className="input" placeholder={`Option ${i}`} required />)}
-              <input name="answer" className="input col-span-2" placeholder="Correct answer (must match an option)" required />
+              <Field label="Topic" className="col-span-2"><select name="topic" className="input">{APT_TOPICS.map((t) => <option key={t}>{t}</option>)}</select></Field>
+              <Field label="Question" className="col-span-2"><textarea name="prompt" className="input" rows={2} required /></Field>
+              {[1, 2, 3, 4].map((i) => <Field key={i} label={`Option ${i}`}><input name={`o${i}`} className="input" required /></Field>)}
+              <Field label="Correct answer (must match one option exactly)" className="col-span-2"><input name="answer" className="input" required /></Field>
               <button className="btn col-span-2">Add question</button>
             </form>
           </details>
